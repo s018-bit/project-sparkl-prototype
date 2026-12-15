@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project SparkL — Student Directory & Multi-Year Profile [SIM]</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --teal: #1f6e7a;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+      --amber-bg: #fff8e7;
+      --amber-border: #d97706;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 980px; margin: 0 auto; }
+    .sim-banner {
+      background: var(--amber-bg); border: 1px solid var(--amber-border);
+      border-left: 5px solid var(--amber-border); padding: 10px 14px;
+      border-radius: 6px; font-size: 0.86rem; margin-bottom: 14px; color: #78350f;
+    }
+    header {
+      background: var(--navy); color: #fff; padding: 16px 20px;
+      border-radius: 10px; margin-bottom: 16px;
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.3rem; }
+    header p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+    .section-heading { margin: 0 0 10px; font-size: 1.05rem; color: var(--navy); }
+    .card {
+      background: var(--card); padding: 16px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .controls-grid { display: grid; grid-template-columns: 1.25fr 1.25fr; gap: 12px; }
+    @media (max-width: 680px) { .controls-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+    .control-row { display: flex; gap: 8px; }
+    input[type="search"], select {
+      width: 100%; padding: 10px 12px; font-size: 0.94rem;
+      border: 1.5px solid var(--border); border-radius: 7px; background: #fff;
+    }
+    input[type="search"]:focus, select:focus { outline: none; border-color: var(--teal); }
+    .btn-clear, .btn-back {
+      padding: 8px 13px; border: 1px solid var(--border); background: #f8fafc;
+      border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+      color: var(--navy); white-space: nowrap;
+    }
+    .btn-open {
+      background: var(--teal); color: #fff; border: none; padding: 7px 12px;
+      border-radius: 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-open:hover { background: #175660; }
+    .directory-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .status-pill {
+      background: #e0f2fe; color: var(--navy); font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.82rem;
+    }
+    .table-wrap {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: var(--navy); color: #fff; padding: 10px 12px; font-size: 0.82rem; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover td { background: #f0f9ff; }
+    .uid-badge {
+      font-weight: 700; color: var(--navy); background: #e0f2fe;
+      padding: 3px 8px; border-radius: 5px; font-size: 0.83rem;
+    }
+    .admin-pill {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
+      padding: 2px 8px; border-radius: 999px; font-size: 0.79rem;
+    }
+    .empty-state {
+      text-align: center; background: var(--card);
+      border: 2px dashed var(--amber-border); border-radius: 10px;
+      padding: 28px 18px; margin-top: 8px;
+    }
+    .empty-state[hidden], #profileView[hidden], #directoryView[hidden] { display: none; }
+
+    /* Multi-Year Student Profile Styles */
+    .profile-topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .personal-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px; margin-top: 8px;
+    }
+    .field-box {
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .field-label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .field-value { display: block; font-size: 0.96rem; font-weight: 700; color: var(--navy); margin-top: 3px; }
+    .year-card {
+      background: var(--card); border: 1.5px solid var(--teal);
+      border-radius: 10px; margin-bottom: 16px; overflow: hidden;
+    }
+    .year-card-header {
+      background: var(--teal); color: #fff; padding: 11px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px;
+    }
+    .year-card-header h3 { margin: 0; font-size: 1.02rem; }
+    .year-meta { font-size: 0.84rem; color: #e0f2fe; }
+    .year-body { padding: 14px 16px; }
+    .attendance-bar {
+      background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59;
+      padding: 8px 12px; border-radius: 7px; font-size: 0.88rem;
+      margin-bottom: 12px; font-weight: 600;
+    }
+    .missing-pill {
+      display: inline-block; background: #fef3c7; color: #92400e;
+      border: 1px solid #f59e0b; padding: 2px 7px; border-radius: 5px;
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .skill-pill {
+      display: inline-block; background: #e0f2fe; color: #0c4a6e;
+      padding: 2px 8px; border-radius: 5px; font-size: 0.84rem; font-weight: 700;
+    }
+    .no-prior-note {
+      background: #f8fafc; border: 1px dashed #94a3b8; color: var(--muted);
+      padding: 10px 14px; border-radius: 8px; font-size: 0.86rem; margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sim-banner" role="note">
+      <strong>SIMULATED DATASET NOTICE ([SIM]):</strong> Fictional records only (SIM-101 to SIM-106). Zero real children's PII. Administrative School Grade is kept separate from SparkL Skill Grades, and missing checkpoints are shown explicitly rather than invented.
+    </div>
+
+    <header>
+      <h1>Project SparkL — Student Directory &amp; Multi-Year Profile</h1>
+      <p>Select any student in the directory to inspect personal details and learning records grouped by academic year</p>
+    </header>
+
+    <!-- VIEW 1: STUDENT DIRECTORY -->
+    <main id="directoryView" aria-label="Student Directory View">
+      <section class="card">
+        <h2 class="section-heading">Centre Filter &amp; Student Search</h2>
+        <div class="controls-grid">
+          <div>
+            <label for="centreFilter">Filter by Learning Centre</label>
+            <div class="control-row">
+              <select id="centreFilter">
+                <option value="ALL">All Centres (All Records)</option>
+              </select>
+              <button id="clearCentreBtn" class="btn-clear" type="button" hidden>Clear Centre</button>
+            </div>
+          </div>
+          <div>
+            <label for="searchInput">Search Student by Name or UID</label>
+            <div class="control-row">
+              <input id="searchInput" type="search" placeholder="Enter UID (e.g., SIM-101) or Name (e.g., Student_A)..." autocomplete="off" />
+              <button id="clearSearchBtn" class="btn-clear" type="button" hidden>Clear Search</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="directory-header">
+          <h2 class="section-heading" style="margin:0;">Student Directory Records ([SIM]) — Click Any Row to Open Profile</h2>
+          <span id="resultCount" class="status-pill" aria-live="polite">Showing 6 of 6 simulated students</span>
+        </div>
+
+        <div id="tableContainer" class="table-wrap">
+          <table aria-label="Simulated Student Directory Table">
+            <thead>
+              <tr>
+                <th>Student UID</th>
+                <th>Student Name [SIM]</th>
+                <th>Active Centre</th>
+                <th>School Grade (Admin)</th>
+                <th>Academic Years</th>
+                <th>Profile</th>
+              </tr>
+            </thead>
+            <tbody id="directoryBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state" role="status" hidden>
+          <h3 id="emptyTitle">No Matching Students Found</h3>
+          <p id="emptyMessage">No simulated student records match the current filter or search query.</p>
+          <button id="resetAllBtn" class="btn-open" type="button">Reset Search &amp; Filters</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: MULTI-YEAR STUDENT PROFILE -->
+    <section id="profileView" aria-label="Multi-Year Student Profile View" hidden>
+      <div class="profile-topbar">
+        <button id="backToDirectoryBtn" class="btn-back" type="button">← Back to Student Directory</button>
+        <span id="profileYearCountBadge" class="status-pill">Academic Years Available: 0</span>
+      </div>
+
+      <!-- Chosen Personal Fields Card -->
+      <div class="card" aria-labelledby="personalFieldsHeading">
+        <h2 id="personalFieldsHeading" class="section-heading">Student Personal Fields (Minimal Directory Profile)</h2>
+        <div id="personalFieldsGrid" class="personal-grid"></div>
+      </div>
+
+      <!-- Academic Information Grouped & Labelled by Academic Year -->
+      <div>
+        <h2 class="section-heading">Academic Records Grouped &amp; Labelled by Academic Year</h2>
+        <div id="missingPriorYearNotice" class="no-prior-note" hidden></div>
+        <div id="academicYearsContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const FALLBACK_STUDENTS = [
+      {
+        student_uid: "SIM-101",
+        full_name: "Student_A [SIM]",
+        current_centre_id: "C01",
+        centre_name: "Centre 01 [SIM]",
+        school_grade: "Class 5",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2025-26",
+            recorded_centre_id: "C01",
+            recorded_centre_name: "Centre 01 [SIM]",
+            attendance: { period_label: "Full Year [SIM]", days_present: 80, total_days: 90 },
+            subjects: {
+              Kannada: { Starting: "SIM_L1 (2025-06-18)", Periodic: "P1: SIM_L1 (2025-11-14)", Ending: "SIM_L2 (2026-03-20)" },
+              English: { Starting: "SIM_L1 (2025-06-18)", Periodic: "Not Recorded", Ending: "SIM_L1 (2026-03-20)" },
+              Mathematics: { Starting: "SIM_L1 (2025-06-18)", Periodic: "P1: SIM_L2 (2025-11-14)", Ending: "SIM_L2 (2026-03-20)" }
+            }
+          },
+          {
+            year_id: "2026-27",
+            recorded_centre_id: "C01",
+            recorded_centre_name: "Centre 01 [SIM]",
+            attendance: { period_label: "Term 1 [SIM]", days_present: 42, total_days: 45 },
+            subjects: {
+              Kannada: { Starting: "SIM_L2 (2026-06-15)", Periodic: "P1: SIM_L2 (2026-11-10)", Ending: "Pending" },
+              English: { Starting: "SIM_L1 (2026-06-15)", Periodic: "P1: SIM_L2 (2026-11-10)", Ending: "Pending" },
+              Mathematics: { Starting: "SIM_L2 (2026-06-15)", Periodic: "P1: SIM_L3 (2026-11-10)", Ending: "Pending" }
+            }
+          }
+        ]
+      },
+      {
+        student_uid: "SIM-102",
+        full_name: "Student_B [SIM]",
+        current_centre_id: "C02",
+        centre_name: "Centre 02 [SIM]",
+        school_grade: "Class 4",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2025-26",
+            recorded_centre_id: "C01",
+            recorded_centre_name: "Centre 01 [SIM] (Prior to Transfer)",
+            attendance: { period_label: "Full Year [SIM]", days_present: 72, total_days: 90 },
+            subjects: {
+              Kannada: { Starting: "SIM_L1 (2025-06-19)", Periodic: "P1: SIM_L1 (2025-10-12) | P2: SIM_L2 (2026-01-18)", Ending: "SIM_L2 (2026-03-21)" },
+              English: { Starting: "SIM_L1 (2025-06-19)", Periodic: "Not Recorded", Ending: "SIM_L1 (2026-03-21)" },
+              Mathematics: { Starting: "SIM_L1 (2025-06-19)", Periodic: "Not Recorded", Ending: "SIM_L2 (2026-03-21)" }
+            }
+          },
+          {
+            year_id: "2026-27",
+            recorded_centre_id: "C02",
+            recorded_centre_name: "Centre 02 [SIM] (After Transfer)",
+            attendance: { period_label: "Term 1 [SIM]", days_present: 41, total_days: 45 },
+            subjects: {
+              Kannada: { Starting: "SIM_L2 (2026-06-16)", Periodic: "P1: SIM_L3 (2026-11-11)", Ending: "Pending" },
+              English: { Starting: "SIM_L1 (2026-06-16)", Periodic: "Not Recorded", Ending: "Pending" },
+              Mathematics: { Starting: "SIM_L2 (2026-06-16)", Periodic: "P1: SIM_L2 (2026-11-11)", Ending: "Pending" }
+            }
+          }
+        ]
+      },
+      {
+        student_uid: "SIM-103",
+        full_name: "Student_C [SIM]",
+        current_centre_id: "C01",
+        centre_name: "Centre 01 [SIM]",
+        school_grade: "Class 5",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2026-27",
+            recorded_centre_id: "C01",
+            recorded_centre_name: "Centre 01 [SIM]",
+            attendance: { period_label: "Term 1 [SIM]", days_present: 34, total_days: 45 },
+            subjects: {
+              Kannada: { Starting: "SIM_L2 (2026-06-15)", Periodic: "P1: SIM_L2 (2026-11-10)", Ending: "Pending" },
+              English: { Starting: "SIM_L1 (2026-06-15)", Periodic: "Not Recorded (Absent)", Ending: "Pending" },
+              Mathematics: { Starting: "SIM_L2 (2026-06-15)", Periodic: "P1: SIM_L2 (2026-11-10)", Ending: "Pending" }
+            }
+          }
+        ]
+      },
+      {
+        student_uid: "SIM-104",
+        full_name: "Student_D [SIM]",
+        current_centre_id: "C02",
+        centre_name: "Centre 02 [SIM]",
+        school_grade: "Class 3",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2026-27",
+            recorded_centre_id: "C02",
+            recorded_centre_name: "Centre 02 [SIM]",
+            attendance: { period_label: "Term 1 [SIM]", days_present: 44, total_days: 45 },
+            subjects: {
+              Kannada: { Starting: "SIM_L1 (2026-06-17)", Periodic: "P1: SIM_L2 (2026-09-14) | P2: SIM_L2 (2026-11-28)", Ending: "Pending" },
+              English: { Starting: "SIM_L1 (2026-06-17)", Periodic: "P1: SIM_L1 (2026-09-14)", Ending: "Pending" },
+              Mathematics: { Starting: "SIM_L1 (2026-06-17)", Periodic: "P1: SIM_L2 (2026-09-14)", Ending: "Pending" }
+            }
+          }
+        ]
+      },
+      {
+        student_uid: "SIM-105",
+        full_name: "Student_E [SIM]",
+        current_centre_id: "C03",
+        centre_name: "Centre 03 [SIM]",
+        school_grade: "Class 6",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2026-27",
+            recorded_centre_id: "C03",
+            recorded_centre_name: "Centre 03 [SIM]",
+            attendance: { period_label: "Term 1 [SIM]", days_present: 40, total_days: 45 },
+            subjects: {
+              Kannada: { Starting: "SIM_L2 (2026-06-18)", Periodic: "P1: SIM_L3 (2026-11-15)", Ending: "Pending" },
+              English: { Starting: "SIM_L1 (2026-06-18)", Periodic: "P1: SIM_L2 (2026-11-15)", Ending: "Pending" },
+              Mathematics: { Starting: "SIM_L3 (2026-06-18)", Periodic: "P1: SIM_L3 (2026-11-15)", Ending: "Pending" }
+            }
+          }
+        ]
+      },
+      {
+        student_uid: "SIM-106",
+        full_name: "Student_F [SIM]",
+        current_centre_id: "C03",
+        centre_name: "Centre 03 [SIM]",
+        school_grade: "Class 4",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2026-27",
+            recorded_centre_id: "C03",
+            recorded_centre_name: "Centre 03 [SIM]",
+            attendance: { period_label: "Term 1 [SIM]", days_present: 20, total_days: 22 },
+            subjects: {
+              Kannada: { Starting: "SIM_L1 (2026-09-10)", Periodic: "Not Recorded (Newly Enrolled)", Ending: "Pending" },
+              English: { Starting: "SIM_L1 (2026-09-10)", Periodic: "Not Recorded (Newly Enrolled)", Ending: "Pending" },
+              Mathematics: { Starting: "SIM_L1 (2026-09-10)", Periodic: "Not Recorded (Newly Enrolled)", Ending: "Pending" }
+            }
+          }
+        ]
+      }
+    ];
+
+    let directoryStudents = [...FALLBACK_STUDENTS];
+
+    const directoryView = document.getElementById("directoryView");
+    const profileView = document.getElementById("profileView");
+    const searchInput = document.getElementById("searchInput");
+    const centreFilter = document.getElementById("centreFilter");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const clearCentreBtn = document.getElementById("clearCentreBtn");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+    const backToDirectoryBtn = document.getElementById("backToDirectoryBtn");
+    const directoryBody = document.getElementById("directoryBody");
+    const tableContainer = document.getElementById("tableContainer");
+    const emptyState = document.getElementById("emptyState");
+    const emptyTitle = document.getElementById("emptyTitle");
+    const resultCount = document.getElementById("resultCount");
+    const personalFieldsGrid = document.getElementById("personalFieldsGrid");
+    const academicYearsContainer = document.getElementById("academicYearsContainer");
+    const profileYearCountBadge = document.getElementById("profileYearCountBadge");
+    const missingPriorYearNotice = document.getElementById("missingPriorYearNotice");
+
+    function formatCheckpointBadge(val) {
+      if (!val || val.startsWith("Not Recorded") || val === "Pending") {
+        return `<span class="missing-pill">${val || "Not Recorded"}</span>`;
+      }
+      return `<span class="skill-pill">${val}</span>`;
+    }
+
+    function openStudentProfile(uid) {
+      const student = directoryStudents.find((s) => s.student_uid === uid);
+      if (!student) return;
+
+      directoryView.hidden = true;
+      profileView.hidden = false;
+      window.location.hash = `student=${encodeURIComponent(uid)}`;
+
+      const years = Array.isArray(student.academic_years) ? student.academic_years : [];
+      profileYearCountBadge.textContent = `Academic Years Recorded: ${years.length} (${years.map((y) => y.year_id).join(", ")})`;
+
+      // Render chosen personal fields (strictly separated from SparkL skill levels)
+      personalFieldsGrid.innerHTML = `
+        <div class="field-box">
+          <span class="field-label">Student UID</span>
+          <span class="field-value">${student.student_uid}</span>
+        </div>
+        <div class="field-box">
+          <span class="field-label">Student Name [SIM]</span>
+          <span class="field-value">${student.full_name}</span>
+        </div>
+        <div class="field-box">
+          <span class="field-label">Active Learning Centre</span>
+          <span class="field-value">${student.centre_name} (${student.current_centre_id})</span>
+        </div>
+        <div class="field-box">
+          <span class="field-label">School Grade (Admin Only)</span>
+          <span class="field-value">${student.school_grade} (≠ Skill Grade)</span>
+        </div>
+      `;
+
+      // Explicitly note if 2025-26 is absent rather than inventing prior-year records
+      const has2025 = years.some((y) => y.year_id === "2025-26");
+      if (!has2025) {
+        missingPriorYearNotice.hidden = false;
+        missingPriorYearNotice.textContent = `Missing Prior Year Notice: No 2025-26 academic year record exists for ${student.full_name} (${student.student_uid}). Only available academic years are displayed below (nothing invented).`;
+      } else {
+        missingPriorYearNotice.hidden = true;
+      }
+
+      // Render distinct cards grouped and labelled by Academic Year
+      academicYearsContainer.innerHTML = years.map((yr) => {
+        const attText = yr.attendance
+          ? `Attendance (${yr.attendance.period_label}): ${yr.attendance.days_present} / ${yr.attendance.total_days} days present`
+          : "Attendance: Not Recorded";
+
+        const subjectNames = ["Kannada", "English", "Mathematics"];
+        const rowsHtml = subjectNames.map((subj) => {
+          const checkpoints = (yr.subjects && yr.subjects[subj]) || {
+            Starting: "Not Recorded",
+            Periodic: "Not Recorded",
+            Ending: "Not Recorded"
+          };
+          return `
+            <tr>
+              <td><strong>${subj}</strong></td>
+              <td>${formatCheckpointBadge(checkpoints.Starting)}</td>
+              <td>${formatCheckpointBadge(checkpoints.Periodic)}</td>
+              <td>${formatCheckpointBadge(checkpoints.Ending)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <article class="year-card" data-year-id="${yr.year_id}">
+            <div class="year-card-header">
+              <h3>Academic Year: ${yr.year_id}</h3>
+              <span class="year-meta">Centre Recorded: ${yr.recorded_centre_name || yr.recorded_centre_id}</span>
+            </div>
+            <div class="year-body">
+              <div class="attendance-bar">${attText}</div>
+              <div class="table-wrap">
+                <table aria-label="Subject learning levels for ${yr.year_id}">
+                  <thead>
+                    <tr>
+                      <th>Subject</th>
+                      <th>Starting Level [SIM]</th>
+                      <th>Periodic Level [SIM]</th>
+                      <th>Ending Level [SIM]</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showDirectoryView() {
+      profileView.hidden = true;
+      directoryView.hidden = false;
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+
+    function buildCentreSelector(students) {
+      const centreMap = new Map();
+      students.forEach((s) => {
+        if (!centreMap.has(s.current_centre_id)) {
+          centreMap.set(s.current_centre_id, { id: s.current_centre_id, name: s.centre_name, count: 0 });
+        }
+        centreMap.get(s.current_centre_id).count += 1;
+      });
+      const sorted = Array.from(centreMap.values()).sort((a, b) => a.id.localeCompare(b.id));
+      centreFilter.innerHTML = `<option value="ALL">All Centres (${students.length} simulated students)</option>`;
+      sorted.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = `${c.name} (${c.id}) — ${c.count} students`;
+        centreFilter.appendChild(opt);
+      });
+    }
+
+    function renderDirectory() {
+      const rawQuery = searchInput.value.trim();
+      const query = rawQuery.toLowerCase();
+      const selectedCentre = centreFilter.value;
+
+      clearSearchBtn.hidden = query.length === 0;
+      clearCentreBtn.hidden = selectedCentre === "ALL";
+
+      const matches = directoryStudents.filter((s) => {
+        const matchesCentre = selectedCentre === "ALL" || s.current_centre_id === selectedCentre;
+        const matchesQuery =
+          query === "" ||
+          s.student_uid.toLowerCase().includes(query) ||
+          s.full_name.toLowerCase().includes(query);
+        return matchesCentre && matchesQuery;
+      });
+
+      resultCount.textContent = `Showing ${matches.length} of ${directoryStudents.length} simulated students`;
+
+      if (matches.length === 0) {
+        tableContainer.hidden = true;
+        emptyState.hidden = false;
+        emptyTitle.textContent = rawQuery
+          ? `No Matching Students Found for "${rawQuery}"`
+          : `No Students Found in ${selectedCentre}`;
+        return;
+      }
+
+      emptyState.hidden = true;
+      tableContainer.hidden = false;
+      directoryBody.innerHTML = matches.map((s) => {
+        const yearList = (s.academic_years || []).map((y) => y.year_id).join(", ");
+        return `
+          <tr class="clickable-row" data-uid="${s.student_uid}" tabindex="0" role="button" aria-label="Open profile for ${s.full_name}">
+            <td><span class="uid-badge">${s.student_uid}</span></td>
+            <td><strong>${s.full_name}</strong></td>
+            <td>${s.centre_name} (${s.current_centre_id})</td>
+            <td><span class="admin-pill">${s.school_grade} (Admin)</span></td>
+            <td>${yearList}</td>
+            <td><button class="btn-open" type="button" data-uid="${s.student_uid}">Open Profile →</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    directoryBody.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-uid]");
+      if (target) openStudentProfile(target.dataset.uid);
+    });
+
+    directoryBody.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const target = e.target.closest("[data-uid]");
+        if (target) {
+          e.preventDefault();
+          openStudentProfile(target.dataset.uid);
+        }
+      }
+    });
+
+    backToDirectoryBtn.addEventListener("click", showDirectoryView);
+    centreFilter.addEventListener("change", renderDirectory);
+    searchInput.addEventListener("input", renderDirectory);
+    clearCentreBtn.addEventListener("click", () => { centreFilter.value = "ALL"; renderDirectory(); });
+    clearSearchBtn.addEventListener("click", () => { searchInput.value = ""; renderDirectory(); });
+    resetAllBtn.addEventListener("click", () => { centreFilter.value = "ALL"; searchInput.value = ""; renderDirectory(); });
+
+    async function init() {
+      try {
+        const res = await fetch("../data/sample_records.json");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.students) && data.students.length > 0) {
+            directoryStudents = data.students;
+          }
+        }
+      } catch (_) {}
+      buildCentreSelector(directoryStudents);
+      renderDirectory();
+
+      const hashMatch = window.location.hash.match(/^#student=(.+)$/);
+      if (hashMatch) {
+        openStudentProfile(decodeURIComponent(hashMatch[1]));
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
