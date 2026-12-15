@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project SparkL — Student Directory & Live Search [SIM]</title>
+  <title>Project SparkL — Student Directory, Search & Centre Filter [SIM]</title>
   <style>
     :root {
       --navy: #16324f;
@@ -38,20 +38,34 @@
       border: 1px solid var(--border); margin-bottom: 14px;
     }
     .controls-grid {
-      display: grid; grid-template-columns: 2fr 1fr; gap: 12px;
+      display: grid; grid-template-columns: 1.3fr 1.2fr; gap: 14px;
     }
-    @media (max-width: 640px) { .controls-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .controls-grid { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
     .field-hint { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-    .search-wrap { display: flex; gap: 8px; }
+    .control-row { display: flex; gap: 8px; }
     input[type="search"], select {
       width: 100%; padding: 10px 12px; font-size: 0.95rem;
       border: 1.5px solid var(--border); border-radius: 7px; background: #fff;
     }
     input[type="search"]:focus, select:focus { outline: none; border-color: var(--teal); }
     .btn-clear {
-      padding: 0 14px; border: 1px solid var(--border); background: #f8fafc;
-      border-radius: 7px; cursor: pointer; font-weight: 600; color: var(--text);
+      padding: 0 12px; border: 1px solid var(--border); background: #f8fafc;
+      border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+      color: var(--text); white-space: nowrap;
+    }
+    .btn-clear:hover { background: #e2e8f0; }
+    .active-filters-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .filter-chip {
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--navy);
+      padding: 3px 9px; border-radius: 999px; font-weight: 600;
+    }
+    .filter-chip.active {
+      background: #ccfbf1; border-color: #14b8a6; color: #115e59;
     }
     .directory-header {
       display: flex; flex-wrap: wrap; justify-content: space-between;
@@ -73,6 +87,10 @@
       font-weight: 700; color: var(--navy); background: #e0f2fe;
       padding: 3px 8px; border-radius: 5px; font-size: 0.84rem;
     }
+    .centre-badge {
+      font-weight: 600; color: #115e59; background: #f0fdfa;
+      border: 1px solid #99f6e4; padding: 2px 8px; border-radius: 5px; font-size: 0.84rem;
+    }
     .admin-pill {
       background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155;
       padding: 2px 8px; border-radius: 999px; font-size: 0.8rem;
@@ -90,10 +108,14 @@
     }
     .empty-state h3 { margin: 0 0 6px; font-size: 1.15rem; color: #78350f; }
     .empty-state p { margin: 0 0 10px; font-size: 0.92rem; color: var(--muted); }
+    .empty-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     .btn-primary {
-      background: var(--teal); color: #fff; border: none; padding: 10px 18px;
-      border-radius: 7px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-      margin-top: 4px;
+      background: var(--teal); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 7px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-secondary {
+      background: #fff; color: var(--navy); border: 1.5px solid var(--navy);
+      padding: 9px 15px; border-radius: 7px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
     }
   </style>
 </head>
@@ -105,34 +127,41 @@
 
     <header>
       <h1>Project SparkL — Student Directory</h1>
-      <p>Search simulated student records by Student Name or UID and filter by Learning Centre</p>
+      <p>Filter by Learning Centre and search by Student Name or UID simultaneously</p>
     </header>
 
-    <!-- Directory Search and Centre Filter Controls -->
+    <!-- Combined Centre Selector & Name/UID Search Controls -->
     <section class="controls-card" aria-labelledby="searchControlsHeading">
-      <h2 id="searchControlsHeading" class="section-heading">Directory Search &amp; Centre Filter</h2>
+      <h2 id="searchControlsHeading" class="section-heading">Centre Filter &amp; Student Search Controls</h2>
       <div class="controls-grid">
         <div>
+          <label for="centreFilter">Filter by Learning Centre (From Sample Records)</label>
+          <div class="control-row">
+            <select id="centreFilter" aria-describedby="centreHelp">
+              <option value="ALL">All Centres (All Records)</option>
+            </select>
+            <button id="clearCentreBtn" class="btn-clear" type="button" hidden>Clear Centre</button>
+          </div>
+          <span id="centreHelp" class="field-hint">Select a centre (C01–C03) or click "Clear Centre" to restore all centres without clearing your search text.</span>
+        </div>
+
+        <div>
           <label for="searchInput">Search Student by Name or UID</label>
-          <div class="search-wrap">
+          <div class="control-row">
             <input id="searchInput" type="search"
-                   placeholder="Enter Student UID (e.g., SIM-101) or Name (e.g., Student_A)..."
+                   placeholder="Enter UID (e.g., SIM-101) or Name (e.g., Student_A)..."
                    aria-describedby="searchHelp"
                    autocomplete="off" />
-            <button id="clearBtn" class="btn-clear" type="button" hidden>Clear Search</button>
+            <button id="clearSearchBtn" class="btn-clear" type="button" hidden>Clear Search</button>
           </div>
-          <span id="searchHelp" class="field-hint">Live search matches Student UID (SIM-101 to SIM-106) or Student Name [SIM].</span>
+          <span id="searchHelp" class="field-hint">Works together with the selected Learning Centre without overriding it.</span>
         </div>
-        <div>
-          <label for="centreFilter">Filter by Learning Centre</label>
-          <select id="centreFilter" aria-describedby="centreHelp">
-            <option value="ALL">All Centres (C01–C03 [SIM])</option>
-            <option value="C01">Centre 01 [SIM] (C01)</option>
-            <option value="C02">Centre 02 [SIM] (C02)</option>
-            <option value="C03">Centre 03 [SIM] (C03)</option>
-          </select>
-          <span id="centreHelp" class="field-hint">Narrow directory results to a single centre.</span>
-        </div>
+      </div>
+
+      <div class="active-filters-bar" aria-live="polite">
+        <span>Active Filter State:</span>
+        <span id="activeCentreChip" class="filter-chip">Centre: All Centres</span>
+        <span id="activeSearchChip" class="filter-chip">Search: None</span>
       </div>
     </section>
 
@@ -162,9 +191,12 @@
       <div id="emptyState" class="empty-state" role="status" aria-live="polite" aria-label="No-match empty state" hidden>
         <span class="empty-badge">Empty State — 0 Matching Records</span>
         <h3 id="emptyTitle">No Matching Students Found</h3>
-        <p id="emptyMessage">No simulated student records match your current search query or centre filter.</p>
-        <p id="emptyHint">Try searching by a valid Student UID (for example, <strong>SIM-101</strong>) or Student Name (for example, <strong>Student_A [SIM]</strong>), or clear your filters below.</p>
-        <button id="resetAllBtn" class="btn-primary" type="button">Clear Search &amp; Show All Students</button>
+        <p id="emptyMessage">No simulated student records match the combined centre filter and search query.</p>
+        <p id="emptyHint">For example, <strong>SIM-101</strong> and <strong>SIM-103</strong> belong to <strong>Centre 01 (C01)</strong>, while <strong>SIM-102</strong> belongs to <strong>Centre 02 (C02)</strong>.</p>
+        <div class="empty-actions">
+          <button id="emptyClearCentreBtn" class="btn-secondary" type="button" hidden>Clear Centre Filter Only</button>
+          <button id="resetAllBtn" class="btn-primary" type="button">Clear All Filters &amp; Restore All Records</button>
+        </div>
       </div>
     </section>
   </div>
@@ -183,8 +215,12 @@
 
     const searchInput = document.getElementById("searchInput");
     const centreFilter = document.getElementById("centreFilter");
-    const clearBtn = document.getElementById("clearBtn");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const clearCentreBtn = document.getElementById("clearCentreBtn");
+    const emptyClearCentreBtn = document.getElementById("emptyClearCentreBtn");
     const resetAllBtn = document.getElementById("resetAllBtn");
+    const activeCentreChip = document.getElementById("activeCentreChip");
+    const activeSearchChip = document.getElementById("activeSearchChip");
     const directoryBody = document.getElementById("directoryBody");
     const tableContainer = document.getElementById("tableContainer");
     const emptyState = document.getElementById("emptyState");
@@ -192,18 +228,62 @@
     const emptyMessage = document.getElementById("emptyMessage");
     const resultCount = document.getElementById("resultCount");
 
+    // Dynamically populate centre selector from the centres represented in the sample records
+    function buildCentreSelector(students) {
+      const previousValue = centreFilter.value || "ALL";
+      const centreMap = new Map();
+
+      students.forEach((s) => {
+        if (!centreMap.has(s.current_centre_id)) {
+          centreMap.set(s.current_centre_id, {
+            id: s.current_centre_id,
+            name: s.centre_name,
+            count: 0
+          });
+        }
+        centreMap.get(s.current_centre_id).count += 1;
+      });
+
+      const sortedCentres = Array.from(centreMap.values()).sort((a, b) => a.id.localeCompare(b.id));
+      centreFilter.innerHTML = `<option value="ALL">All Centres (${students.length} simulated students)</option>`;
+
+      sortedCentres.forEach((c) => {
+        const option = document.createElement("option");
+        option.value = c.id;
+        option.textContent = `${c.name} (${c.id}) — ${c.count} student${c.count === 1 ? "" : "s"}`;
+        centreFilter.appendChild(option);
+      });
+
+      centreFilter.value = centreMap.has(previousValue) ? previousValue : "ALL";
+    }
+
+    // Apply both Centre Filter AND Search Query together so neither control overrides the other
     function renderDirectory() {
       const rawQuery = searchInput.value.trim();
       const query = rawQuery.toLowerCase();
       const selectedCentre = centreFilter.value;
-      clearBtn.hidden = query.length === 0;
 
-      const matches = directoryStudents.filter((s) => {
-        const matchesCentre = selectedCentre === "ALL" || s.current_centre_id === selectedCentre;
+      clearSearchBtn.hidden = query.length === 0;
+      clearCentreBtn.hidden = selectedCentre === "ALL";
+      emptyClearCentreBtn.hidden = selectedCentre === "ALL";
+
+      const selectedOptionText = centreFilter.options[centreFilter.selectedIndex]?.text || "All Centres";
+      activeCentreChip.textContent = selectedCentre === "ALL"
+        ? "Centre: All Centres"
+        : `Centre: ${selectedOptionText.split(" — ")[0]}`;
+      activeCentreChip.classList.toggle("active", selectedCentre !== "ALL");
+
+      activeSearchChip.textContent = rawQuery
+        ? `Search: "${rawQuery}"`
+        : "Search: None";
+      activeSearchChip.classList.toggle("active", rawQuery.length > 0);
+
+      const matches = directoryStudents.filter((student) => {
+        const matchesCentre = selectedCentre === "ALL" || student.current_centre_id === selectedCentre;
         const matchesQuery =
           query === "" ||
-          s.student_uid.toLowerCase().includes(query) ||
-          s.full_name.toLowerCase().includes(query);
+          student.student_uid.toLowerCase().includes(query) ||
+          student.full_name.toLowerCase().includes(query);
         return matchesCentre && matchesQuery;
       });
 
@@ -212,12 +292,16 @@
       if (matches.length === 0) {
         tableContainer.hidden = true;
         emptyState.hidden = false;
-        emptyTitle.textContent = rawQuery
-          ? `No Matching Students Found for "${rawQuery}"`
-          : "No Matching Students Found in Selected Centre";
-        emptyMessage.textContent = rawQuery
-          ? `We could not find any simulated student with Name or UID matching "${rawQuery}".`
-          : "There are no simulated students assigned to the selected learning centre.";
+        if (selectedCentre !== "ALL" && rawQuery) {
+          emptyTitle.textContent = `No Matching Students in ${selectedCentre} for "${rawQuery}"`;
+          emptyMessage.textContent = `No simulated student in ${selectedOptionText.split(" — ")[0]} matches Name or UID "${rawQuery}".`;
+        } else if (rawQuery) {
+          emptyTitle.textContent = `No Matching Students Found for "${rawQuery}"`;
+          emptyMessage.textContent = `We could not find any simulated student with Name or UID matching "${rawQuery}".`;
+        } else {
+          emptyTitle.textContent = `No Students Found in ${selectedCentre}`;
+          emptyMessage.textContent = "No simulated student records are assigned to this centre.";
+        }
         return;
       }
 
@@ -229,7 +313,7 @@
           <tr>
             <td data-label="Student UID"><span class="uid-badge">${s.student_uid}</span></td>
             <td data-label="Student Name [SIM]"><strong>${s.full_name}</strong></td>
-            <td data-label="Active Learning Centre">${s.centre_name} (${s.current_centre_id})</td>
+            <td data-label="Active Learning Centre"><span class="centre-badge">${s.centre_name} (${s.current_centre_id})</span></td>
             <td data-label="School Grade (Admin)"><span class="admin-pill">${s.school_grade} (Admin Only)</span></td>
             <td data-label="Academic Years">${yearsLabel}</td>
           </tr>
@@ -249,13 +333,36 @@
       } catch (_) {
         // Uses FALLBACK_STUDENTS automatically when opened directly via file://
       }
+      buildCentreSelector(directoryStudents);
       renderDirectory();
     }
 
-    searchInput.addEventListener("input", renderDirectory);
+    // Event listeners preserve the other control's state when one control changes or clears
     centreFilter.addEventListener("change", renderDirectory);
-    clearBtn.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderDirectory(); });
-    resetAllBtn.addEventListener("click", () => { searchInput.value = ""; centreFilter.value = "ALL"; renderDirectory(); });
+    searchInput.addEventListener("input", renderDirectory);
+
+    clearCentreBtn.addEventListener("click", () => {
+      centreFilter.value = "ALL";
+      centreFilter.focus();
+      renderDirectory();
+    });
+
+    emptyClearCentreBtn.addEventListener("click", () => {
+      centreFilter.value = "ALL";
+      renderDirectory();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.focus();
+      renderDirectory();
+    });
+
+    resetAllBtn.addEventListener("click", () => {
+      centreFilter.value = "ALL";
+      searchInput.value = "";
+      renderDirectory();
+    });
 
     loadSampleRecords();
   </script>
