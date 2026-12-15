@@ -17,41 +17,45 @@
       --amber-border: #d97706;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; }
     .container { max-width: 980px; margin: 0 auto; }
     .sim-banner {
       background: var(--amber-bg); border: 1px solid var(--amber-border);
       border-left: 5px solid var(--amber-border); padding: 10px 14px;
-      border-radius: 6px; font-size: 0.86rem; margin-bottom: 14px; color: #78350f;
+      border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; color: #78350f;
     }
     header {
-      background: var(--navy); color: #fff; padding: 16px 20px;
-      border-radius: 10px; margin-bottom: 16px;
+      background: var(--navy); color: #fff; padding: 16px 18px;
+      border-radius: 10px; margin-bottom: 12px;
     }
-    header h1 { margin: 0 0 4px; font-size: 1.3rem; }
+    header h1 { margin: 0 0 4px; font-size: 1.28rem; }
     header p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
-    .section-heading { margin: 0 0 10px; font-size: 1.05rem; color: var(--navy); }
+    .device-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 6px; background: #e2e8f0; color: #1e293b; padding: 8px 12px;
+      border-radius: 7px; font-size: 0.8rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .section-heading { margin: 0 0 10px; font-size: 1.04rem; color: var(--navy); }
     .card {
-      background: var(--card); padding: 16px; border-radius: 10px;
+      background: var(--card); padding: 15px; border-radius: 10px;
       border: 1px solid var(--border); margin-bottom: 14px;
     }
     .controls-grid { display: grid; grid-template-columns: 1.25fr 1.25fr; gap: 12px; }
-    @media (max-width: 680px) { .controls-grid { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.83rem; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
     .control-row { display: flex; gap: 8px; }
     input[type="search"], select {
-      width: 100%; padding: 10px 12px; font-size: 0.94rem;
+      width: 100%; min-height: 44px; padding: 10px 12px; font-size: 0.95rem;
       border: 1.5px solid var(--border); border-radius: 7px; background: #fff;
     }
     input[type="search"]:focus, select:focus { outline: none; border-color: var(--teal); }
     .btn-clear, .btn-back {
-      padding: 8px 13px; border: 1px solid var(--border); background: #f8fafc;
-      border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+      min-height: 44px; padding: 8px 14px; border: 1px solid var(--border); background: #f8fafc;
+      border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.86rem;
       color: var(--navy); white-space: nowrap;
     }
     .btn-open {
-      background: var(--teal); color: #fff; border: none; padding: 7px 12px;
-      border-radius: 6px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      min-height: 40px; background: var(--teal); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .btn-open:hover { background: #175660; }
     .directory-header {
@@ -92,7 +96,7 @@
       align-items: center; gap: 10px; margin-bottom: 14px;
     }
     .personal-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px; margin-top: 8px;
     }
     .field-box {
@@ -133,6 +137,30 @@
       display: inline-block; background: #e0f2fe; color: #0c4a6e;
       padding: 2px 8px; border-radius: 5px; font-size: 0.84rem; font-weight: 700;
     }
+
+    /* Responsive Team Device Layout (Phones, Tablets & Laptops) */
+    @media (max-width: 680px) {
+      body { padding: 10px; }
+      .controls-grid { grid-template-columns: 1fr; }
+      .personal-grid { grid-template-columns: 1fr; }
+      .directory-table thead { display: none; }
+      .directory-table, .directory-table tbody, .directory-table tr, .directory-table td {
+        display: block; width: 100%;
+      }
+      .directory-table tr.clickable-row {
+        border: 1px solid var(--border); border-radius: 8px;
+        margin-bottom: 10px; padding: 8px; background: #fff;
+      }
+      .directory-table td {
+        border-bottom: 1px solid #f1f5f9; padding: 6px 8px;
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      }
+      .directory-table td::before {
+        content: attr(data-label); font-weight: 700; font-size: 0.78rem; color: var(--muted);
+      }
+      .directory-table td:last-child { border-bottom: none; }
+      .btn-open { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -143,11 +171,16 @@
 
     <header>
       <h1>Project SparkL — Student Directory &amp; Multi-Year Profile</h1>
-      <p>Select any student in the directory to inspect personal details, academic years, and missing-data status</p>
+      <p>Directory-to-Profile Flow: Select any student result to view personal fields and year-grouped academic records</p>
     </header>
 
-    <!-- VIEW 1: STUDENT DIRECTORY -->
-    <main id="directoryView" aria-label="Student Directory View">
+    <div class="device-bar" role="status">
+      <span>Offline-Ready Prototype (Zero External Dependencies)</span>
+      <span>Team Device Layout: Mobile Cards (&le;680px) &amp; Desktop Grid</span>
+    </div>
+
+    <!-- STEP 1 VIEW: STUDENT DIRECTORY RESULTS -->
+    <main id="directoryView" aria-label="Step 1: Student Directory Results">
       <section class="card">
         <h2 class="section-heading">Centre Filter &amp; Student Search</h2>
         <div class="controls-grid">
@@ -172,12 +205,12 @@
 
       <section>
         <div class="directory-header">
-          <h2 class="section-heading" style="margin:0;">Student Directory Records ([SIM]) — Click Any Row to Open Profile</h2>
+          <h2 class="section-heading" style="margin:0;">Student Directory Results ([SIM]) — Tap or Click Any Result to Open Profile</h2>
           <span id="resultCount" class="status-pill" aria-live="polite">Showing 6 of 6 simulated students</span>
         </div>
 
         <div id="tableContainer" class="table-wrap">
-          <table aria-label="Simulated Student Directory Table">
+          <table class="directory-table" aria-label="Simulated Student Directory Table">
             <thead>
               <tr>
                 <th>Student UID</th>
@@ -185,7 +218,7 @@
                 <th>Active Centre</th>
                 <th>School Grade (Admin)</th>
                 <th>Academic Years</th>
-                <th>Profile</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody id="directoryBody"></tbody>
@@ -200,8 +233,8 @@
       </section>
     </main>
 
-    <!-- VIEW 2: MULTI-YEAR STUDENT PROFILE -->
-    <section id="profileView" aria-label="Multi-Year Student Profile View" hidden>
+    <!-- STEP 2 VIEW: SELECTED STUDENT MULTI-YEAR PROFILE -->
+    <section id="profileView" aria-label="Step 2: Selected Student Multi-Year Profile" hidden>
       <div class="profile-topbar">
         <button id="backToDirectoryBtn" class="btn-back" type="button">← Back to Student Directory</button>
         <span id="profileYearCountBadge" class="status-pill">Academic Years Available: 0</span>
@@ -209,7 +242,7 @@
 
       <!-- Chosen Personal Fields Card -->
       <div class="card" aria-labelledby="personalFieldsHeading">
-        <h2 id="personalFieldsHeading" class="section-heading">Student Personal Fields (Minimal Directory Profile)</h2>
+        <h2 id="personalFieldsHeading" class="section-heading">Chosen Personal Fields (Minimal Directory Profile)</h2>
         <div id="personalFieldsGrid" class="personal-grid"></div>
       </div>
 
@@ -221,7 +254,7 @@
 
       <!-- Academic Information Grouped & Labelled by Academic Year -->
       <div>
-        <h2 class="section-heading">Academic Records Grouped &amp; Labelled by Academic Year</h2>
+        <h2 class="section-heading">Academic Information Grouped &amp; Labelled by Academic Year</h2>
         <div id="academicYearsContainer"></div>
       </div>
     </section>
@@ -399,7 +432,6 @@
     const academicYearsContainer = document.getElementById("academicYearsContainer");
     const profileYearCountBadge = document.getElementById("profileYearCountBadge");
 
-    // Safe fallback helper: never renders blank/undefined or invents missing data
     function displayOrMissing(value, fallbackLabel = "Not Recorded (Not Invented)") {
       if (value === null || value === undefined || String(value).trim() === "") {
         return `<span class="missing-pill">${fallbackLabel}</span>`;
@@ -430,7 +462,6 @@
       const years = Array.isArray(student.academic_years) ? student.academic_years : [];
       profileYearCountBadge.textContent = `Academic Years Recorded: ${years.length} (${years.map((y) => y.year_id).join(", ") || "None"})`;
 
-      // 1. Render chosen personal fields with safe missing-value handling
       personalFieldsGrid.innerHTML = `
         <div class="field-box">
           <span class="field-label">Student UID</span>
@@ -450,7 +481,6 @@
         </div>
       `;
 
-      // 2. Summarize missing academic years & missing checkpoints explicitly
       const missingNotes = [];
       const has2025 = years.some((y) => y.year_id === "2025-26");
       if (!has2025) {
@@ -480,7 +510,6 @@
 
       missingInfoList.innerHTML = missingNotes.map((item) => `<li>${item}</li>`).join("");
 
-      // 3. Render distinct cards grouped and labelled by Academic Year
       if (years.length === 0) {
         academicYearsContainer.innerHTML = `<div class="missing-info-card">No academic year records exist for this student yet (nothing invented).</div>`;
       } else {
@@ -594,12 +623,12 @@
         const yearList = (s.academic_years || []).map((y) => y.year_id).join(", ") || "Not Recorded";
         return `
           <tr class="clickable-row" data-uid="${s.student_uid}" tabindex="0" role="button" aria-label="Open profile for ${s.full_name}">
-            <td><span class="uid-badge">${s.student_uid}</span></td>
-            <td><strong>${s.full_name}</strong></td>
-            <td>${s.centre_name} (${s.current_centre_id})</td>
-            <td><span class="admin-pill">${s.school_grade} (Admin)</span></td>
-            <td>${yearList}</td>
-            <td><button class="btn-open" type="button" data-uid="${s.student_uid}">Open Profile →</button></td>
+            <td data-label="Student UID"><span class="uid-badge">${s.student_uid}</span></td>
+            <td data-label="Student Name [SIM]"><strong>${s.full_name}</strong></td>
+            <td data-label="Active Centre">${s.centre_name} (${s.current_centre_id})</td>
+            <td data-label="School Grade (Admin)"><span class="admin-pill">${s.school_grade} (Admin)</span></td>
+            <td data-label="Academic Years">${yearList}</td>
+            <td data-label="Profile"><button class="btn-open" type="button" data-uid="${s.student_uid}">Open Profile →</button></td>
           </tr>
         `;
       }).join("");
