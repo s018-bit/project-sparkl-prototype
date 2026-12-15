@@ -1,0 +1,64 @@
+{
+  "dataset_meta": {
+    "project": "Project SparkL (PROJ/TS4908)",
+    "task": "Task 2: Build the student directory and profile",
+    "materials_status": "Official SparkL materials pending staff confirmation; fictional [SIM] records used.",
+    "is_simulated": true
+  },
+  "students": [
+    {
+      "student_uid": "SIM-101",
+      "full_name": "Student_A [SIM]",
+      "current_centre_id": "C01",
+      "centre_name": "Centre 01 [SIM]",
+      "school_grade": "Class 5",
+      "academic_years": ["2025-26", "2026-27"],
+      "is_simulated": true
+    },
+    {
+      "student_uid": "SIM-102",
+      "full_name": "Student_B [SIM]",
+      "current_centre_id": "C02",
+      "centre_name": "Centre 02 [SIM]",
+      "school_grade": "Class 4",
+      "academic_years": ["2025-26 (C01)", "2026-27 (C02)"],
+      "is_simulated": true
+    },
+    {
+      "student_uid": "SIM-103",
+      "full_name": "Student_C [SIM]",
+      "current_centre_id": "C01",
+      "centre_name": "Centre 01 [SIM]",
+      "school_grade": "Class 5",
+      "academic_years": ["2026-27"],
+      "is_simulated": true
+    },
+    {
+      "student_uid": "SIM-104",
+      "full_name": "Student_D [SIM]",
+      "current_centre_id": "C02",
+      "centre_name": "Centre 02 [SIM]",
+      "school_grade": "Class 3",
+      "academic_years": ["2026-27"],
+      "is_simulated": true
+    },
+    {
+      "student_uid": "SIM-105",
+      "full_name": "Student_E [SIM]",
+      "current_centre_id": "C03",
+      "centre_name": "Centre 03 [SIM]",
+      "school_grade": "Class 6",
+      "academic_years": ["2026-27"],
+      "is_simulated": true
+    },
+    {
+      "student_uid": "SIM-106",
+      "full_name": "Student_F [SIM]",
+      "current_centre_id": "C03",
+      "centre_name": "Centre 03 [SIM]",
+      "school_grade": "Class 4",
+      "academic_years": ["2026-27"],
+      "is_simulated": true
+    }
+  ]
+}
