@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project SparkL — Student Directory & Search [SIM]</title>
+  <title>Project SparkL — Student Directory & Live Search [SIM]</title>
   <style>
     :root {
       --navy: #16324f;
@@ -18,7 +18,7 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 920px; margin: 0 auto; }
+    .container { max-width: 960px; margin: 0 auto; }
     .sim-banner {
       background: var(--amber-bg); border: 1px solid var(--amber-border);
       border-left: 5px solid var(--amber-border); padding: 10px 14px;
@@ -30,13 +30,19 @@
     }
     header h1 { margin: 0 0 4px; font-size: 1.35rem; }
     header p { margin: 0; font-size: 0.9rem; color: #cbd5e1; }
-    .controls {
-      display: grid; grid-template-columns: 2fr 1fr; gap: 12px;
-      background: var(--card); padding: 14px; border-radius: 10px;
-      border: 1px solid var(--border); margin-bottom: 12px;
+    .section-heading {
+      margin: 0 0 10px; font-size: 1.05rem; color: var(--navy);
     }
-    @media (max-width: 640px) { .controls { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+    .controls-card {
+      background: var(--card); padding: 16px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .controls-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 12px;
+    }
+    @media (max-width: 640px) { .controls-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--navy); }
+    .field-hint { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
     .search-wrap { display: flex; gap: 8px; }
     input[type="search"], select {
       width: 100%; padding: 10px 12px; font-size: 0.95rem;
@@ -47,16 +53,20 @@
       padding: 0 14px; border: 1px solid var(--border); background: #f8fafc;
       border-radius: 7px; cursor: pointer; font-weight: 600; color: var(--text);
     }
-    .status-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; padding: 0 2px;
+    .directory-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .status-pill {
+      background: #e0f2fe; color: var(--navy); font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.84rem;
     }
     .table-wrap {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 10px; overflow-x: auto;
     }
     table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: var(--navy); color: #fff; padding: 11px 14px; font-size: 0.85rem; white-space: nowrap; }
+    th { background: var(--navy); color: #fff; padding: 11px 14px; font-size: 0.84rem; white-space: nowrap; }
     td { padding: 11px 14px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
     tr:hover td { background: #f8fafc; }
     .uid-badge {
@@ -68,86 +78,108 @@
       padding: 2px 8px; border-radius: 999px; font-size: 0.8rem;
     }
     .empty-state {
-      display: none; text-align: center; background: var(--card);
-      border: 1.5px dashed var(--amber-border); border-radius: 10px;
+      text-align: center; background: var(--card);
+      border: 2px dashed var(--amber-border); border-radius: 10px;
       padding: 32px 20px; margin-top: 8px;
     }
-    .empty-state h2 { margin: 0 0 6px; font-size: 1.1rem; color: #78350f; }
-    .empty-state p { margin: 0 0 14px; font-size: 0.9rem; color: var(--muted); }
+    .empty-state[hidden] { display: none; }
+    .empty-badge {
+      display: inline-block; background: var(--amber-bg); color: #78350f;
+      border: 1px solid var(--amber-border); font-size: 0.78rem;
+      font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .empty-state h3 { margin: 0 0 6px; font-size: 1.15rem; color: #78350f; }
+    .empty-state p { margin: 0 0 10px; font-size: 0.92rem; color: var(--muted); }
     .btn-primary {
       background: var(--teal); color: #fff; border: none; padding: 10px 18px;
       border-radius: 7px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="sim-banner">
-      <strong>SIMULATED TEST DATA ([SIM]):</strong> Fictional student records only (SIM-101 to SIM-106). Zero real children's PII. Administrative School Class is kept strictly separate from SparkL Skill Grades.
+    <div class="sim-banner" role="note">
+      <strong>SIMULATED DATASET NOTICE ([SIM]):</strong> All student records (SIM-101 to SIM-106) and centres (C01–C03) are fictional placeholders. Zero real children's PII is stored. Administrative School Grade is kept separate from SparkL Skill Grades.
     </div>
 
     <header>
       <h1>Project SparkL — Student Directory</h1>
-      <p>Filter by learning centre or search by student name or UID</p>
+      <p>Search simulated student records by Student Name or UID and filter by Learning Centre</p>
     </header>
 
-    <section class="controls" aria-label="Directory search and centre filter">
-      <div>
-        <label for="searchInput">Search Student by Name or UID</label>
-        <div class="search-wrap">
-          <input id="searchInput" type="search"
-                 placeholder="Type UID (e.g., SIM-101) or Name (e.g., Student_A)..."
-                 autocomplete="off" />
-          <button id="clearBtn" class="btn-clear" type="button" hidden>Clear</button>
+    <!-- Directory Search and Centre Filter Controls -->
+    <section class="controls-card" aria-labelledby="searchControlsHeading">
+      <h2 id="searchControlsHeading" class="section-heading">Directory Search &amp; Centre Filter</h2>
+      <div class="controls-grid">
+        <div>
+          <label for="searchInput">Search Student by Name or UID</label>
+          <div class="search-wrap">
+            <input id="searchInput" type="search"
+                   placeholder="Enter Student UID (e.g., SIM-101) or Name (e.g., Student_A)..."
+                   aria-describedby="searchHelp"
+                   autocomplete="off" />
+            <button id="clearBtn" class="btn-clear" type="button" hidden>Clear Search</button>
+          </div>
+          <span id="searchHelp" class="field-hint">Live search matches Student UID (SIM-101 to SIM-106) or Student Name [SIM].</span>
         </div>
-      </div>
-      <div>
-        <label for="centreFilter">Filter by Learning Centre</label>
-        <select id="centreFilter">
-          <option value="ALL">All Centres (C01–C03 [SIM])</option>
-          <option value="C01">Centre 01 [SIM] (C01)</option>
-          <option value="C02">Centre 02 [SIM] (C02)</option>
-          <option value="C03">Centre 03 [SIM] (C03)</option>
-        </select>
+        <div>
+          <label for="centreFilter">Filter by Learning Centre</label>
+          <select id="centreFilter" aria-describedby="centreHelp">
+            <option value="ALL">All Centres (C01–C03 [SIM])</option>
+            <option value="C01">Centre 01 [SIM] (C01)</option>
+            <option value="C02">Centre 02 [SIM] (C02)</option>
+            <option value="C03">Centre 03 [SIM] (C03)</option>
+          </select>
+          <span id="centreHelp" class="field-hint">Narrow directory results to a single centre.</span>
+        </div>
       </div>
     </section>
 
-    <div class="status-bar" aria-live="polite">
-      <span id="resultCount">Showing 6 of 6 simulated students</span>
-      <span>Note: Admin School Class ≠ SparkL Skill Grade</span>
-    </div>
+    <!-- Student Directory Results Section -->
+    <section aria-labelledby="directoryListHeading">
+      <div class="directory-header">
+        <h2 id="directoryListHeading" class="section-heading" style="margin:0;">Student Directory Records ([SIM])</h2>
+        <span id="resultCount" class="status-pill" aria-live="polite">Directory Results: Showing 6 of 6 simulated students</span>
+      </div>
 
-    <div id="tableContainer" class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Student UID</th>
-            <th>Student Name [SIM]</th>
-            <th>Active Centre</th>
-            <th>Admin School Class</th>
-            <th>Academic Years</th>
-          </tr>
-        </thead>
-        <tbody id="directoryBody"></tbody>
-      </table>
-    </div>
+      <div id="tableContainer" class="table-wrap">
+        <table aria-label="Simulated Student Directory Table">
+          <thead>
+            <tr>
+              <th scope="col">Student UID (ID)</th>
+              <th scope="col">Student Name [SIM]</th>
+              <th scope="col">Active Learning Centre</th>
+              <th scope="col">School Grade (Admin Context)</th>
+              <th scope="col">Academic Years Recorded</th>
+            </tr>
+          </thead>
+          <tbody id="directoryBody"></tbody>
+        </table>
+      </div>
 
-    <div id="emptyState" class="empty-state" role="status">
-      <h2 id="emptyTitle">No matching simulated students found</h2>
-      <p id="emptyHint">Try searching by UID (e.g., SIM-101) or Name (e.g., Student_A [SIM]), or reset your centre filter.</p>
-      <button id="resetAllBtn" class="btn-primary" type="button">Reset Search &amp; Filters</button>
-    </div>
+      <!-- Clear No-Match Empty State -->
+      <div id="emptyState" class="empty-state" role="status" aria-live="polite" aria-label="No-match empty state" hidden>
+        <span class="empty-badge">Empty State — 0 Matching Records</span>
+        <h3 id="emptyTitle">No Matching Students Found</h3>
+        <p id="emptyMessage">No simulated student records match your current search query or centre filter.</p>
+        <p id="emptyHint">Try searching by a valid Student UID (for example, <strong>SIM-101</strong>) or Student Name (for example, <strong>Student_A [SIM]</strong>), or clear your filters below.</p>
+        <button id="resetAllBtn" class="btn-primary" type="button">Clear Search &amp; Show All Students</button>
+      </div>
+    </section>
   </div>
 
   <script>
-    const SIMULATED_STUDENTS = [
-      { student_uid: "SIM-101", full_name: "Student_A [SIM]", current_centre_id: "C01", centre_name: "Centre 01 [SIM]", school_grade: "Class 5", academic_years: "2025-26, 2026-27" },
-      { student_uid: "SIM-102", full_name: "Student_B [SIM]", current_centre_id: "C02", centre_name: "Centre 02 [SIM]", school_grade: "Class 4", academic_years: "2025-26 (C01), 2026-27 (C02)" },
-      { student_uid: "SIM-103", full_name: "Student_C [SIM]", current_centre_id: "C01", centre_name: "Centre 01 [SIM]", school_grade: "Class 5", academic_years: "2026-27" },
-      { student_uid: "SIM-104", full_name: "Student_D [SIM]", current_centre_id: "C02", centre_name: "Centre 02 [SIM]", school_grade: "Class 3", academic_years: "2026-27" },
-      { student_uid: "SIM-105", full_name: "Student_E [SIM]", current_centre_id: "C03", centre_name: "Centre 03 [SIM]", school_grade: "Class 6", academic_years: "2026-27" },
-      { student_uid: "SIM-106", full_name: "Student_F [SIM]", current_centre_id: "C03", centre_name: "Centre 03 [SIM]", school_grade: "Class 4", academic_years: "2026-27" }
+    const FALLBACK_STUDENTS = [
+      { student_uid: "SIM-101", full_name: "Student_A [SIM]", current_centre_id: "C01", centre_name: "Centre 01 [SIM]", school_grade: "Class 5", academic_years: ["2025-26", "2026-27"] },
+      { student_uid: "SIM-102", full_name: "Student_B [SIM]", current_centre_id: "C02", centre_name: "Centre 02 [SIM]", school_grade: "Class 4", academic_years: ["2025-26 (C01)", "2026-27 (C02)"] },
+      { student_uid: "SIM-103", full_name: "Student_C [SIM]", current_centre_id: "C01", centre_name: "Centre 01 [SIM]", school_grade: "Class 5", academic_years: ["2026-27"] },
+      { student_uid: "SIM-104", full_name: "Student_D [SIM]", current_centre_id: "C02", centre_name: "Centre 02 [SIM]", school_grade: "Class 3", academic_years: ["2026-27"] },
+      { student_uid: "SIM-105", full_name: "Student_E [SIM]", current_centre_id: "C03", centre_name: "Centre 03 [SIM]", school_grade: "Class 6", academic_years: ["2026-27"] },
+      { student_uid: "SIM-106", full_name: "Student_F [SIM]", current_centre_id: "C03", centre_name: "Centre 03 [SIM]", school_grade: "Class 4", academic_years: ["2026-27"] }
     ];
+
+    let directoryStudents = [...FALLBACK_STUDENTS];
 
     const searchInput = document.getElementById("searchInput");
     const centreFilter = document.getElementById("centreFilter");
@@ -157,14 +189,16 @@
     const tableContainer = document.getElementById("tableContainer");
     const emptyState = document.getElementById("emptyState");
     const emptyTitle = document.getElementById("emptyTitle");
+    const emptyMessage = document.getElementById("emptyMessage");
     const resultCount = document.getElementById("resultCount");
 
     function renderDirectory() {
-      const query = searchInput.value.trim().toLowerCase();
+      const rawQuery = searchInput.value.trim();
+      const query = rawQuery.toLowerCase();
       const selectedCentre = centreFilter.value;
       clearBtn.hidden = query.length === 0;
 
-      const matches = SIMULATED_STUDENTS.filter((s) => {
+      const matches = directoryStudents.filter((s) => {
         const matchesCentre = selectedCentre === "ALL" || s.current_centre_id === selectedCentre;
         const matchesQuery =
           query === "" ||
@@ -173,28 +207,49 @@
         return matchesCentre && matchesQuery;
       });
 
-      resultCount.textContent = `Showing ${matches.length} of ${SIMULATED_STUDENTS.length} simulated students`;
+      resultCount.textContent = `Directory Results: Showing ${matches.length} of ${directoryStudents.length} simulated students`;
 
       if (matches.length === 0) {
-        tableContainer.style.display = "none";
-        emptyState.style.display = "block";
-        emptyTitle.textContent = query
-          ? `No matching simulated students found for "${searchInput.value.trim()}"`
-          : "No simulated students found in the selected centre";
+        tableContainer.hidden = true;
+        emptyState.hidden = false;
+        emptyTitle.textContent = rawQuery
+          ? `No Matching Students Found for "${rawQuery}"`
+          : "No Matching Students Found in Selected Centre";
+        emptyMessage.textContent = rawQuery
+          ? `We could not find any simulated student with Name or UID matching "${rawQuery}".`
+          : "There are no simulated students assigned to the selected learning centre.";
         return;
       }
 
-      emptyState.style.display = "none";
-      tableContainer.style.display = "block";
-      directoryBody.innerHTML = matches.map((s) => `
-        <tr>
-          <td><span class="uid-badge">${s.student_uid}</span></td>
-          <td><strong>${s.full_name}</strong></td>
-          <td>${s.centre_name} (${s.current_centre_id})</td>
-          <td><span class="admin-pill">${s.school_grade} (Admin)</span></td>
-          <td>${s.academic_years}</td>
-        </tr>
-      `).join("");
+      emptyState.hidden = true;
+      tableContainer.hidden = false;
+      directoryBody.innerHTML = matches.map((s) => {
+        const yearsLabel = Array.isArray(s.academic_years) ? s.academic_years.join(", ") : s.academic_years;
+        return `
+          <tr>
+            <td data-label="Student UID"><span class="uid-badge">${s.student_uid}</span></td>
+            <td data-label="Student Name [SIM]"><strong>${s.full_name}</strong></td>
+            <td data-label="Active Learning Centre">${s.centre_name} (${s.current_centre_id})</td>
+            <td data-label="School Grade (Admin)"><span class="admin-pill">${s.school_grade} (Admin Only)</span></td>
+            <td data-label="Academic Years">${yearsLabel}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadSampleRecords() {
+      try {
+        const response = await fetch("../data/sample_records.json");
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data.students) && data.students.length > 0) {
+            directoryStudents = data.students;
+          }
+        }
+      } catch (_) {
+        // Uses FALLBACK_STUDENTS automatically when opened directly via file://
+      }
+      renderDirectory();
     }
 
     searchInput.addEventListener("input", renderDirectory);
@@ -202,7 +257,7 @@
     clearBtn.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderDirectory(); });
     resetAllBtn.addEventListener("click", () => { searchInput.value = ""; centreFilter.value = "ALL"; renderDirectory(); });
 
-    renderDirectory();
+    loadSampleRecords();
   </script>
 </body>
 </html>
