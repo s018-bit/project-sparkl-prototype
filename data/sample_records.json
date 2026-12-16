@@ -4,7 +4,8 @@
     "subtask": "Task 3, Subtask 3: Show learning levels and assessments",
     "is_simulated": true,
     "contains_real_child_data": false,
-    "unconfirmed_level_policy": "Unconfirmed SparkL level labels are marked [Placeholder - Unconfirmed SparkL Term]; no skill grades are inferred or calculated."
+    "sparkl_official_terms_available": false,
+    "placeholder_notice": "Official SparkL terms are unavailable; every level in records and display is clearly marked [Placeholder - Unconfirmed SparkL Term] with zero inferred or calculated skill grades."
   },
   "students": [
     {
@@ -15,27 +16,27 @@
       "academic_year": "2026-27",
       "subjects": {
         "Kannada": {
-          "starting_level": { "level": "SIM_L2 [Placeholder - Unconfirmed]", "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
-          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "period": "Ending Assessment (2026-27)", "date": null },
+          "starting_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "is_placeholder": true, "period": "Ending Assessment (2026-27)", "date": null },
           "periodic_assessments": [
-            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder - Unconfirmed]" },
-            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder - Unconfirmed]" }
+            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true },
+            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true }
           ]
         },
         "English": {
-          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed]", "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
-          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "period": "Ending Assessment (2026-27)", "date": null },
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "is_placeholder": true, "period": "Ending Assessment (2026-27)", "date": null },
           "periodic_assessments": [
-            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L1 [Placeholder - Unconfirmed]" },
-            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L2 [Placeholder - Unconfirmed]" }
+            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true },
+            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true }
           ]
         },
         "Mathematics": {
-          "starting_level": { "level": "SIM_L2 [Placeholder - Unconfirmed]", "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
-          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "period": "Ending Assessment (2026-27)", "date": null },
+          "starting_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "is_placeholder": true, "period": "Ending Assessment (2026-27)", "date": null },
           "periodic_assessments": [
-            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder - Unconfirmed]" },
-            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder - Unconfirmed]" }
+            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true },
+            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true }
           ]
         }
       }
@@ -48,19 +49,19 @@
       "academic_year": "2025-26",
       "subjects": {
         "Kannada": {
-          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed]", "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
-          "ending_level": { "level": "SIM_L2 [Placeholder - Unconfirmed]", "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
-          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L2 [Placeholder - Unconfirmed]" }]
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true }]
         },
         "English": {
-          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed]", "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
-          "ending_level": { "level": "SIM_L1 [Placeholder - Unconfirmed]", "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
-          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "Not Recorded [Placeholder - Absent, Not Inferred]" }]
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "Not Recorded [Placeholder - Absent, Not Inferred]", "is_placeholder": true }]
         },
         "Mathematics": {
-          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed]", "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
-          "ending_level": { "level": "SIM_L2 [Placeholder - Unconfirmed]", "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
-          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L1 [Placeholder - Unconfirmed]" }]
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true, "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "is_placeholder": true }]
         }
       }
     }
