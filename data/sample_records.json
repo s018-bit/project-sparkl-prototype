@@ -1,40 +1,151 @@
-import assert from "node:assert/strict";
-import fs from "node:fs";
-
-const dataset = JSON.parse(fs.readFileSync(new URL("../data/sample_records.json", import.meta.url), "utf8"));
-const html = fs.readFileSync(new URL("../student-directory/index.html", import.meta.url), "utf8");
-
-function summarizeEntries(entries) {
-  const attended = entries.filter((e) => e.status === "Attended").length;
-  const missed = entries.filter((e) => e.status === "Missed").length;
-  return { attended, missed, total: attended + missed };
+{
+  "dataset_meta": {
+    "project": "Project SparkL (PROJ/TS4908)",
+    "task": "Task 3: Add attendance and learning records (PROJ/TS4913)",
+    "subtask": "Subtask 2: Build attendance views",
+    "is_simulated": true,
+    "contains_real_child_data": false,
+    "privacy_notice": "Simulated records only (SIM-101 to SIM-103). No real child data is used."
+  },
+  "students": [
+    {
+      "fictional_student_id": "SIM-101",
+      "student_name": "Student_A [SIM]",
+      "centre_label": "Centre 01 [SIM]",
+      "school_grade_admin_only": "Class 5",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "academic_years": [
+        {
+          "year_id": "2025-26",
+          "centre_label": "Centre 01 [SIM]",
+          "months": [
+            {
+              "month_id": "2025-07",
+              "month_label": "July 2025",
+              "attendance_dates": [
+                { "date": "2025-07-03", "status": "Attended" },
+                { "date": "2025-07-05", "status": "Attended" },
+                { "date": "2025-07-10", "status": "Attended" },
+                { "date": "2025-07-12", "status": "Missed" },
+                { "date": "2025-07-17", "status": "Attended" },
+                { "date": "2025-07-19", "status": "Attended" }
+              ]
+            },
+            {
+              "month_id": "2025-11",
+              "month_label": "November 2025",
+              "attendance_dates": [
+                { "date": "2025-11-04", "status": "Attended" },
+                { "date": "2025-11-06", "status": "Attended" },
+                { "date": "2025-11-11", "status": "Attended" },
+                { "date": "2025-11-13", "status": "Missed" },
+                { "date": "2025-11-18", "status": "Attended" }
+              ]
+            }
+          ]
+        },
+        {
+          "year_id": "2026-27",
+          "centre_label": "Centre 01 [SIM]",
+          "months": [
+            {
+              "month_id": "2026-06",
+              "month_label": "June 2026",
+              "attendance_dates": [
+                { "date": "2026-06-04", "status": "Attended" },
+                { "date": "2026-06-06", "status": "Attended" },
+                { "date": "2026-06-11", "status": "Attended" },
+                { "date": "2026-06-13", "status": "Missed" },
+                { "date": "2026-06-18", "status": "Attended" },
+                { "date": "2026-06-20", "status": "Attended" }
+              ]
+            },
+            {
+              "month_id": "2026-07",
+              "month_label": "July 2026",
+              "attendance_dates": [
+                { "date": "2026-07-02", "status": "Attended" },
+                { "date": "2026-07-04", "status": "Attended" },
+                { "date": "2026-07-09", "status": "Attended" },
+                { "date": "2026-07-11", "status": "Attended" },
+                { "date": "2026-07-16", "status": "Missed" },
+                { "date": "2026-07-18", "status": "Attended" },
+                { "date": "2026-07-23", "status": "Attended" },
+                { "date": "2026-07-25", "status": "Attended" }
+              ]
+            },
+            {
+              "month_id": "2026-08",
+              "month_label": "August 2026",
+              "attendance_dates": [
+                { "date": "2026-08-01", "status": "Attended" },
+                { "date": "2026-08-06", "status": "Attended" },
+                { "date": "2026-08-08", "status": "Attended" },
+                { "date": "2026-08-13", "status": "Attended" },
+                { "date": "2026-08-20", "status": "Attended" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fictional_student_id": "SIM-102",
+      "student_name": "Student_B [SIM]",
+      "centre_label": "Centre 02 [SIM]",
+      "school_grade_admin_only": "Class 4",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "academic_years": [
+        {
+          "year_id": "2026-27",
+          "centre_label": "Centre 02 [SIM]",
+          "months": [
+            {
+              "month_id": "2026-07",
+              "month_label": "July 2026",
+              "attendance_dates": [
+                { "date": "2026-07-03", "status": "Attended" },
+                { "date": "2026-07-10", "status": "Missed" },
+                { "date": "2026-07-17", "status": "Attended" },
+                { "date": "2026-07-24", "status": "Attended" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "fictional_student_id": "SIM-103",
+      "student_name": "Student_C [SIM]",
+      "centre_label": "Centre 03 [SIM]",
+      "school_grade_admin_only": "Class 5",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "academic_years": [
+        {
+          "year_id": "2026-27",
+          "centre_label": "Centre 03 [SIM]",
+          "months": [
+            {
+              "month_id": "2026-07",
+              "month_label": "July 2026",
+              "attendance_dates": [
+                { "date": "2026-07-04", "status": "Attended" },
+                { "date": "2026-07-11", "status": "Missed" },
+                { "date": "2026-07-18", "status": "Missed" },
+                { "date": "2026-07-25", "status": "Attended" }
+              ]
+            },
+            {
+              "month_id": "2026-08",
+              "month_label": "August 2026",
+              "attendance_dates": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
-
-// 1. Verify monthly totals agree with sample attendance entries (SIM-101)
-const sim101 = dataset.students.find((s) => s.fictional_student_id === "SIM-101");
-const y2026 = sim101.academic_years.find((y) => y.year_id === "2026-27");
-const june2026 = y2026.months.find((m) => m.month_id === "2026-06");
-const july2026 = y2026.months.find((m) => m.month_id === "2026-07");
-
-assert.deepEqual(summarizeEntries(june2026.attendance_dates), { attended: 5, missed: 1, total: 6 });
-assert.deepEqual(summarizeEntries(july2026.attendance_dates), { attended: 7, missed: 1, total: 8 });
-
-// 2. Verify yearly totals agree with the sum of all monthly entries in 2026-27 (17 attended, 2 missed, 19 total)
-const yearlyEntries = y2026.months.flatMap((m) => m.attendance_dates);
-assert.deepEqual(summarizeEntries(yearlyEntries), { attended: 17, missed: 2, total: 19 });
-
-// 3. Verify empty-period case (SIM-103 August 2026 has 0 entries)
-const sim103 = dataset.students.find((s) => s.fictional_student_id === "SIM-103");
-const aug2026 = sim103.academic_years[0].months.find((m) => m.month_id === "2026-08");
-assert.deepEqual(summarizeEntries(aug2026.attendance_dates), { attended: 0, missed: 0, total: 0 });
-
-// 4. Verify laptop-readable layout, selected period header, matching entries caption, and empty state exist in HTML
-assert.match(html, /class="laptop-container"/, "Laptop-readable container must exist");
-assert.match(html, /max-width: 1120px/, "Laptop container width must fit typical laptop screens cleanly");
-assert.match(html, /id="btnMonthlyView"/, "Monthly attendance view button must exist");
-assert.match(html, /id="btnYearlyView"/, "Yearly attendance view button must exist");
-assert.match(html, /id="selectedPeriodTitle"/, "Selected period title must exist");
-assert.match(html, /id="matchingEntriesCaption"/, "Matching entries and totals caption must exist");
-assert.match(html, /id="attendanceEmptyState"/, "Helpful empty state for zero entries must exist");
-
-console.log("PASS: Laptop-readable monthly/yearly attendance views, selected period header, matching entries/totals, and empty state verified.");
