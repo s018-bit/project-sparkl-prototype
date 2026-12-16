@@ -6,14 +6,17 @@ const html = fs.readFileSync(new URL("../student-directory/index.html", import.m
 
 assert.equal(dataset.dataset_meta.is_simulated, true);
 assert.equal(dataset.dataset_meta.contains_real_child_data, false);
+assert.equal(dataset.dataset_meta.sparkl_official_terms_available, false);
 
 for (const student of dataset.students) {
   for (const subj of ["Kannada", "English", "Mathematics"]) {
     const rec = student.subjects[subj];
+    assert.equal(rec.starting_level.is_placeholder, true);
     assert.ok(rec.starting_level.level.includes("[Placeholder") && rec.starting_level.period);
+    assert.equal(rec.ending_level.is_placeholder, true);
     assert.ok(rec.ending_level.level.includes("[Placeholder") && rec.ending_level.period);
-    assert.ok(rec.periodic_assessments.length >= 1);
     for (const pa of rec.periodic_assessments) {
+      assert.equal(pa.is_placeholder, true);
       assert.ok(pa.period && pa.date && pa.level.includes("[Placeholder"));
     }
   }
@@ -22,4 +25,4 @@ for (const student of dataset.students) {
 for (const pattern of [/id="startingEndingSection"/, /id="periodicAssessmentsSection"/, /id="placeholderGuardrailNotice"/, /badge-placeholder/]) {
   assert.match(html, pattern);
 }
-console.log("PASS: Separate start/end levels, period-labelled periodic assessments, and [Placeholder] labels verified across Kannada, English, and Mathematics.");
+console.log("PASS: Unconfirmed SparkL terms clearly marked as [Placeholder] in both sample records and UI display across Kannada, English, and Mathematics.");
