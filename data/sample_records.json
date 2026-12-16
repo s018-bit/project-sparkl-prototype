@@ -1,0 +1,104 @@
+{
+  "dataset_meta": {
+    "project": "Project SparkL (PROJ/TS4908)",
+    "subtask": "PROJ/TS4914: Set up a safe sample record",
+    "is_simulated": true,
+    "contains_real_child_data": false,
+    "privacy_notice": "Simulated records only (SIM-101, SIM-102). Zero real child names, photos, videos, or identifying PII.",
+    "observation_categories": [
+      "General Development",
+      "Behaviour",
+      "Memory",
+      "Language Proficiency",
+      "Comprehension",
+      "Conceptual Understanding"
+    ],
+    "needs_confirmation_from_staff": [
+      "Official SparkL subject skill tier labels (currently marked as SIM_L1 [Placeholder], SIM_L2 [Placeholder], SIM_L3 [Placeholder]).",
+      "Official SparkL assessment period labels and schedule (Starting Baseline, Periodic Assessment 1, Ending Assessment).",
+      "Official monthly session counts and rubric prompts under the 6 educator observation categories."
+    ]
+  },
+  "students": [
+    {
+      "fictional_student_id": "SIM-101",
+      "student_name": "Student_A [SIM]",
+      "centre_label": "Centre 01 [SIM]",
+      "academic_year": "2026-27",
+      "school_grade_admin_only": "Class 5",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "attendance_dates": [
+        { "date": "2026-07-04", "month": "2026-07", "status": "Attended" },
+        { "date": "2026-07-11", "month": "2026-07", "status": "Attended" },
+        { "date": "2026-07-18", "month": "2026-07", "status": "Missed" },
+        { "date": "2026-07-25", "month": "2026-07", "status": "Attended" }
+      ],
+      "subject_levels": {
+        "Kannada": {
+          "starting_level": "SIM_L1 [Placeholder]",
+          "ending_level": "SIM_L2 [Placeholder]",
+          "assessment_periods": [
+            { "period": "Starting Baseline (2026-27)", "date": "2026-06-15", "level": "SIM_L1 [Placeholder]" },
+            { "period": "Periodic Assessment 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]" },
+            { "period": "Ending Assessment (2026-27)", "date": "2026-12-10", "level": "SIM_L2 [Placeholder]" }
+          ]
+        },
+        "English": {
+          "starting_level": "SIM_L1 [Placeholder]",
+          "ending_level": "SIM_L1 [Placeholder]",
+          "assessment_periods": [
+            { "period": "Starting Baseline (2026-27)", "date": "2026-06-15", "level": "SIM_L1 [Placeholder]" },
+            { "period": "Periodic Assessment 1 (2026-27)", "date": "2026-09-12", "level": "Not Recorded (Absent)" },
+            { "period": "Ending Assessment (2026-27)", "date": "2026-12-10", "level": "SIM_L1 [Placeholder]" }
+          ]
+        },
+        "Mathematics": {
+          "starting_level": "SIM_L1 [Placeholder]",
+          "ending_level": "SIM_L2 [Placeholder]",
+          "assessment_periods": [
+            { "period": "Starting Baseline (2026-27)", "date": "2026-06-15", "level": "SIM_L1 [Placeholder]" },
+            { "period": "Periodic Assessment 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]" },
+            { "period": "Ending Assessment (2026-27)", "date": "2026-12-10", "level": "SIM_L2 [Placeholder]" }
+          ]
+        }
+      },
+      "educator_observations": [
+        { "date": "2026-07-11", "category": "General Development", "note": "Adapts well to group routines and completes tasks independently." },
+        { "date": "2026-07-25", "category": "Behaviour", "note": "Participates cooperatively in peer reading pairs." },
+        { "date": "2026-08-08", "category": "Memory", "note": "Recalls Kannada letter blends across weekly sessions." },
+        { "date": "2026-09-12", "category": "Language Proficiency", "note": "Reads short Kannada sentences aloud clearly." },
+        { "date": "2026-10-10", "category": "Comprehension", "note": "Answers 'why' and 'how' questions after a short story." },
+        { "date": "2026-11-14", "category": "Conceptual Understanding", "note": "Uses place-value bundles to explain two-digit subtraction." }
+      ],
+      "placeholder_confirmation_notes": [
+        "SIM_L1 [Placeholder] and SIM_L2 [Placeholder] await official SparkL curriculum tier names from staff.",
+        "Assessment period labels (Starting Baseline, Periodic Assessment 1, Ending Assessment) await staff confirmation."
+      ]
+    },
+    {
+      "fictional_student_id": "SIM-102",
+      "student_name": "Student_B [SIM]",
+      "centre_label": "Centre 02 [SIM]",
+      "academic_year": "2026-27",
+      "school_grade_admin_only": "Class 4",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "attendance_dates": [
+        { "date": "2026-07-05", "month": "2026-07", "status": "Attended" },
+        { "date": "2026-07-12", "month": "2026-07", "status": "Missed" }
+      ],
+      "subject_levels": {
+        "Kannada": { "starting_level": "SIM_L2 [Placeholder]", "ending_level": "Pending [Placeholder]", "assessment_periods": [{ "period": "Starting Baseline (2026-27)", "date": "2026-06-16", "level": "SIM_L2 [Placeholder]" }] },
+        "English": { "starting_level": "SIM_L1 [Placeholder]", "ending_level": "Pending [Placeholder]", "assessment_periods": [{ "period": "Starting Baseline (2026-27)", "date": "2026-06-16", "level": "SIM_L1 [Placeholder]" }] },
+        "Mathematics": { "starting_level": "SIM_L2 [Placeholder]", "ending_level": "Pending [Placeholder]", "assessment_periods": [{ "period": "Starting Baseline (2026-27)", "date": "2026-06-16", "level": "SIM_L2 [Placeholder]" }] }
+      },
+      "educator_observations": [
+        { "date": "2026-07-05", "category": "Memory", "note": "Follows two-step oral instructions accurately." }
+      ],
+      "placeholder_confirmation_notes": [
+        "Missing Periodic Assessment 1 entries are left unrecorded rather than invented."
+      ]
+    }
+  ]
+}
