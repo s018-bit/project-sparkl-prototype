@@ -9,38 +9,40 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; padding: 18px 24px; }
     .container { max-width: 1100px; margin: 0 auto; }
-    .notice-banner { background: #fff8e7; border-left: 5px solid #d97706; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; color: #78350f; }
+    .placeholder-banner { background: #fff8e7; border-left: 5px solid #d97706; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; color: #78350f; }
     header { background: var(--navy); color: #fff; padding: 16px 20px; border-radius: 10px; margin-bottom: 14px; }
     header h1 { margin: 0 0 4px; font-size: 1.3rem; }
     .card { background: var(--card); padding: 16px 18px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .sub-card { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th { background: var(--navy); color: #fff; padding: 10px 12px; font-size: 0.86rem; }
-    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.92rem; }
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel-start-end { background: #f0f9ff; border: 2px solid #0284c7; border-radius: 9px; padding: 14px; }
+    .panel-periodic { background: #f0fdf4; border: 2px solid #15803d; border-radius: 9px; padding: 14px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; background: #fff; }
+    th { background: var(--navy); color: #fff; padding: 9px 11px; font-size: 0.85rem; }
+    td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
     .btn-open { background: var(--teal); color: #fff; border: none; padding: 8px 14px; border-radius: 7px; font-weight: 700; cursor: pointer; }
     .btn-back { background: #f8fafc; color: var(--navy); border: 1.5px solid var(--border); padding: 8px 14px; border-radius: 7px; font-weight: 700; cursor: pointer; }
-    .pill-level { display: inline-block; background: #e0f2fe; color: #0c4a6e; padding: 2px 9px; border-radius: 5px; font-weight: 700; }
-    .pill-placeholder { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 9px; border-radius: 5px; font-weight: 600; }
-    .period-tag { display: inline-block; background: #e2e8f0; color: #1e293b; padding: 2px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; }
+    .badge-placeholder { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 5px; font-weight: 700; font-size: 0.84rem; }
+    .badge-period { display: inline-block; background: #e2e8f0; color: #1e293b; padding: 2px 8px; border-radius: 5px; font-size: 0.82rem; font-weight: 700; }
     [hidden] { display: none !important; }
+    @media (max-width: 820px) { .split-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="placeholderRuleNotice" class="notice-banner" role="note">
-      <strong>SIMULATED DATA &amp; PLACEHOLDER GUARDRAIL ([SIM]):</strong> Fictional records only (SIM-101, SIM-102; zero real child data). Starting/ending levels and periodic assessments use clearly marked <code>[Placeholder]</code> labels pending official SparkL terms—no levels are inferred or calculated from made-up rules, and School Grade is never treated as a skill level.
+    <div id="placeholderGuardrailNotice" class="placeholder-banner" role="note">
+      <strong>PLACEHOLDER &amp; NO-INFERENCE RULE ([SIM]):</strong> Fictional records only (SIM-101, SIM-102; zero real child data). Unconfirmed SparkL terms are explicitly marked <code>[Placeholder]</code>; missing levels are never inferred or calculated from made-up rules, and School Grade is separate from skill level.
     </div>
 
     <header>
-      <h1>Project SparkL — Learning Progress &amp; Assessments</h1>
-      <div>Separate Starting/Ending learning levels and period-labelled assessments for Kannada, English, and Mathematics</div>
+      <h1>Project SparkL — Learning Progress: Kannada, English &amp; Mathematics</h1>
+      <div>Visibly separates Starting/Ending learning levels from period-labelled Periodic Assessment results</div>
     </header>
 
     <main id="directoryView">
       <div class="card">
         <h2>Simulated Student Directory ([SIM])</h2>
         <table>
-          <thead><tr><th>Fictional ID</th><th>Student Name</th><th>Centre Label</th><th>Academic Year</th><th>School Grade (Admin)</th><th>Action</th></tr></thead>
+          <thead><tr><th>Fictional ID</th><th>Student Name</th><th>Centre Label</th><th>Academic Year</th><th>Admin School Grade</th><th>Action</th></tr></thead>
           <tbody id="directoryBody"></tbody>
         </table>
       </div>
@@ -50,30 +52,26 @@
       <p><button id="backBtn" class="btn-back" type="button">← Back to Student Directory</button></p>
       <div id="studentSummaryCard" class="card"></div>
 
-      <!-- LEARNING PROGRESS SECTION FOR KANNADA, ENGLISH & MATHEMATICS -->
-      <section id="learningProgressSection" class="card" aria-labelledby="learningProgressHeading">
-        <h2 id="learningProgressHeading" style="margin-top:0;color:var(--navy);">Learning Progress: Kannada, English &amp; Mathematics</h2>
+      <section id="learningProgressSection" class="card">
+        <h2 style="margin-top:0;color:var(--navy);">Learning Progress: Kannada, English &amp; Mathematics</h2>
+        <div class="split-grid">
+          <!-- SECTION A: STARTING & ENDING LEVELS (SEPARATE PANEL) -->
+          <div id="startingEndingSection" class="panel-start-end">
+            <h3 style="margin-top:0;color:#0c4a6e;">A. Starting &amp; Ending Learning Levels (Baseline vs. Final)</h3>
+            <table>
+              <thead><tr><th>Subject</th><th>Starting Level (Date &amp; Period)</th><th>Ending Level (Date &amp; Period)</th></tr></thead>
+              <tbody id="startingEndingBody"></tbody>
+            </table>
+          </div>
 
-        <!-- PART 1: STARTING AND ENDING LEARNING LEVELS (SEPARATE FROM PERIODIC CHECKS) -->
-        <div id="startingEndingLevelsContainer" class="sub-card">
-          <h3 style="margin-top:0;color:var(--navy);">1. Starting &amp; Ending Learning Levels (Recorded Milestones Only — Not Inferred)</h3>
-          <table>
-            <thead>
-              <tr><th>Subject</th><th>Starting Learning Level (Baseline)</th><th>Ending Learning Level (Final)</th></tr>
-            </thead>
-            <tbody id="startingEndingBody"></tbody>
-          </table>
-        </div>
-
-        <!-- PART 2: PERIODIC ASSESSMENT RESULTS DISTINGUISHED BY PERIOD & DATE -->
-        <div id="periodicAssessmentsContainer" class="sub-card" style="margin-bottom:0;">
-          <h3 style="margin-top:0;color:var(--navy);">2. Periodic Assessment Results (Distinguished by Assessment Period &amp; Date)</h3>
-          <table>
-            <thead>
-              <tr><th>Subject</th><th>Assessment Period</th><th>Assessment Date</th><th>Recorded Level [Placeholder]</th></tr>
-            </thead>
-            <tbody id="periodicAssessmentsBody"></tbody>
-          </table>
+          <!-- SECTION B: PERIODIC ASSESSMENT RESULTS BY PERIOD & DATE (SEPARATE PANEL) -->
+          <div id="periodicAssessmentsSection" class="panel-periodic">
+            <h3 style="margin-top:0;color:#14532d;">B. Periodic Assessment Results (By Period &amp; Date)</h3>
+            <table>
+              <thead><tr><th>Subject</th><th>Assessment Period &amp; Date</th><th>Recorded Level [Placeholder]</th></tr></thead>
+              <tbody id="periodicAssessmentsBody"></tbody>
+            </table>
+          </div>
         </div>
       </section>
     </section>
@@ -84,27 +82,27 @@
       fictional_student_id: "SIM-101", student_name: "Student_A [SIM]", centre_label: "Centre 01 [SIM]", school_grade_admin_only: "Class 5", academic_year: "2026-27",
       subjects: {
         Kannada: {
-          starting_level: { level: "SIM_L2 [Placeholder]", period_label: "Starting Baseline (2026-27)", date: "2026-06-15" },
-          ending_level: { level: "Pending [Placeholder - Not Yet Assessed]", period_label: "Ending Assessment (2026-27)", date: null },
+          starting_level: { level: "SIM_L2 [Placeholder - Unconfirmed]", period: "Starting Baseline (2026-27)", date: "2026-06-15" },
+          ending_level: { level: "Pending [Placeholder - Not Yet Assessed]", period: "Ending Assessment (2026-27)", date: null },
           periodic_assessments: [
-            { period_label: "Periodic Check 1 (2026-27)", date: "2026-09-12", level: "SIM_L2 [Placeholder]" },
-            { period_label: "Periodic Check 2 (2026-27)", date: "2026-11-14", level: "SIM_L3 [Placeholder]" }
+            { period: "Periodic Check 1 (2026-27)", date: "2026-09-12", level: "SIM_L2 [Placeholder - Unconfirmed]" },
+            { period: "Periodic Check 2 (2026-27)", date: "2026-11-14", level: "SIM_L3 [Placeholder - Unconfirmed]" }
           ]
         },
         English: {
-          starting_level: { level: "SIM_L1 [Placeholder]", period_label: "Starting Baseline (2026-27)", date: "2026-06-15" },
-          ending_level: { level: "Pending [Placeholder - Not Yet Assessed]", period_label: "Ending Assessment (2026-27)", date: null },
+          starting_level: { level: "SIM_L1 [Placeholder - Unconfirmed]", period: "Starting Baseline (2026-27)", date: "2026-06-15" },
+          ending_level: { level: "Pending [Placeholder - Not Yet Assessed]", period: "Ending Assessment (2026-27)", date: null },
           periodic_assessments: [
-            { period_label: "Periodic Check 1 (2026-27)", date: "2026-09-12", level: "SIM_L1 [Placeholder]" },
-            { period_label: "Periodic Check 2 (2026-27)", date: "2026-11-14", level: "SIM_L2 [Placeholder]" }
+            { period: "Periodic Check 1 (2026-27)", date: "2026-09-12", level: "SIM_L1 [Placeholder - Unconfirmed]" },
+            { period: "Periodic Check 2 (2026-27)", date: "2026-11-14", level: "SIM_L2 [Placeholder - Unconfirmed]" }
           ]
         },
         Mathematics: {
-          starting_level: { level: "SIM_L2 [Placeholder]", period_label: "Starting Baseline (2026-27)", date: "2026-06-15" },
-          ending_level: { level: "Pending [Placeholder - Not Yet Assessed]", period_label: "Ending Assessment (2026-27)", date: null },
+          starting_level: { level: "SIM_L2 [Placeholder - Unconfirmed]", period: "Starting Baseline (2026-27)", date: "2026-06-15" },
+          ending_level: { level: "Pending [Placeholder - Not Yet Assessed]", period: "Ending Assessment (2026-27)", date: null },
           periodic_assessments: [
-            { period_label: "Periodic Check 1 (2026-27)", date: "2026-09-12", level: "SIM_L2 [Placeholder]" },
-            { period_label: "Periodic Check 2 (2026-27)", date: "2026-11-14", level: "SIM_L3 [Placeholder]" }
+            { period: "Periodic Check 1 (2026-27)", date: "2026-09-12", level: "SIM_L2 [Placeholder - Unconfirmed]" },
+            { period: "Periodic Check 2 (2026-27)", date: "2026-11-14", level: "SIM_L3 [Placeholder - Unconfirmed]" }
           ]
         }
       }
@@ -113,54 +111,37 @@
     let students = [...FALLBACK];
     const SUBJECTS = ["Kannada", "English", "Mathematics"];
 
-    function formatLevelBadge(levelStr) {
-      if (!levelStr || levelStr.startsWith("Pending") || levelStr.startsWith("Not Recorded")) {
-        return `<span class="pill-placeholder">${levelStr || "Not Recorded (Not Inferred)"}</span>`;
-      }
-      return `<span class="pill-level">${levelStr}</span>`;
+    function renderPlaceholderLevel(val) {
+      return `<span class="badge-placeholder">${val || "Not Recorded [Placeholder - Not Inferred]"}</span>`;
     }
 
-    function openStudentProgress(uid) {
+    function openRecord(uid) {
       const s = students.find((st) => st.fictional_student_id === uid);
       if (!s) return;
       document.getElementById("directoryView").hidden = true;
       document.getElementById("profileView").hidden = false;
       document.getElementById("studentSummaryCard").innerHTML =
-        `<strong>${s.student_name}</strong> (${s.fictional_student_id}) | ${s.centre_label} | Academic Year: <strong>${s.academic_year}</strong> | Admin School Grade: ${s.school_grade_admin_only} (≠ Skill Level)`;
+        `<strong>${s.student_name}</strong> (${s.fictional_student_id}) | ${s.centre_label} | Academic Year: <strong>${s.academic_year}</strong> | Admin Grade: ${s.school_grade_admin_only} (≠ Skill Level)`;
 
-      // 1. Render Starting and Ending learning levels separately
       document.getElementById("startingEndingBody").innerHTML = SUBJECTS.map((subj) => {
         const rec = s.subjects[subj];
-        const stDate = rec.starting_level.date ? `Date: ${rec.starting_level.date}` : "Date: Not Recorded";
-        const enDate = rec.ending_level.date ? `Date: ${rec.ending_level.date}` : "Date: Pending";
         return `<tr>
           <td><strong>${subj}</strong></td>
-          <td>${formatLevelBadge(rec.starting_level.level)}<br/><small>${rec.starting_level.period_label} • ${stDate}</small></td>
-          <td>${formatLevelBadge(rec.ending_level.level)}<br/><small>${rec.ending_level.period_label} • ${enDate}</small></td>
+          <td>${renderPlaceholderLevel(rec.starting_level.level)}<br/><small>${rec.starting_level.period} • ${rec.starting_level.date || "Date N/A"}</small></td>
+          <td>${renderPlaceholderLevel(rec.ending_level.level)}<br/><small>${rec.ending_level.period} • ${rec.ending_level.date || "Pending"}</small></td>
         </tr>`;
       }).join("");
 
-      // 2. Render Periodic Assessment Results distinguished by period & date
-      const periodicRows = [];
+      const rows = [];
       SUBJECTS.forEach((subj) => {
-        const list = s.subjects[subj].periodic_assessments || [];
-        if (list.length === 0) {
-          periodicRows.push(`<tr><td><strong>${subj}</strong></td><td><span class="period-tag">No Periodic Check Recorded</span></td><td>—</td><td>${formatLevelBadge("Not Recorded (Not Inferred)")}</td></tr>`);
-        } else {
-          list.forEach((pa) => {
-            periodicRows.push(`<tr>
-              <td><strong>${subj}</strong></td>
-              <td><span class="period-tag">${pa.period_label}</span></td>
-              <td>${pa.date || "Not Recorded"}</td>
-              <td>${formatLevelBadge(pa.level)}</td>
-            </tr>`);
-          });
-        }
+        (s.subjects[subj].periodic_assessments || []).forEach((pa) => {
+          rows.push(`<tr><td><strong>${subj}</strong></td><td><span class="badge-period">${pa.period}</span><br/><small>Date: ${pa.date}</small></td><td>${renderPlaceholderLevel(pa.level)}</td></tr>`);
+        });
       });
-      document.getElementById("periodicAssessmentsBody").innerHTML = periodicRows.join("");
+      document.getElementById("periodicAssessmentsBody").innerHTML = rows.join("");
     }
 
-    document.getElementById("directoryBody").addEventListener("click", (e) => { if (e.target.dataset.uid) openStudentProgress(e.target.dataset.uid); });
+    document.getElementById("directoryBody").addEventListener("click", (e) => { if (e.target.dataset.uid) openRecord(e.target.dataset.uid); });
     document.getElementById("backBtn").onclick = () => { document.getElementById("profileView").hidden = true; document.getElementById("directoryView").hidden = false; };
 
     (async () => {
