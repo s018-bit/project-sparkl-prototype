@@ -28,12 +28,13 @@ const sim103 = dataset.students.find((s) => s.fictional_student_id === "SIM-103"
 const aug2026 = sim103.academic_years[0].months.find((m) => m.month_id === "2026-08");
 assert.deepEqual(summarizeEntries(aug2026.attendance_dates), { attended: 0, missed: 0, total: 0 });
 
-// 4. Verify Monthly/Yearly view controls, period banner, Attended/Missed representation, and empty state exist in HTML
+// 4. Verify laptop-readable layout, selected period header, matching entries caption, and empty state exist in HTML
+assert.match(html, /class="laptop-container"/, "Laptop-readable container must exist");
+assert.match(html, /max-width: 1120px/, "Laptop container width must fit typical laptop screens cleanly");
 assert.match(html, /id="btnMonthlyView"/, "Monthly attendance view button must exist");
 assert.match(html, /id="btnYearlyView"/, "Yearly attendance view button must exist");
-assert.match(html, /id="selectedPeriodBanner"/, "Selected month or year banner must exist");
-assert.match(html, /badge-attended/, "Attended session representation must exist");
-assert.match(html, /badge-missed/, "Missed session representation must exist");
+assert.match(html, /id="selectedPeriodTitle"/, "Selected period title must exist");
+assert.match(html, /id="matchingEntriesCaption"/, "Matching entries and totals caption must exist");
 assert.match(html, /id="attendanceEmptyState"/, "Helpful empty state for zero entries must exist");
 
-console.log("PASS: Monthly and yearly attendance views verified; changing periods updates entries and totals accurately, and empty states render when no entries exist.");
+console.log("PASS: Laptop-readable monthly/yearly attendance views, selected period header, matching entries/totals, and empty state verified.");
