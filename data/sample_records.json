@@ -4,7 +4,8 @@
     "task": "Task 3: Add attendance and learning records (PROJ/TS4913)",
     "subtask": "Subtask 1: Set up a safe sample record (PROJ/TS4914)",
     "is_simulated": true,
-    "privacy_notice": "Simulated records only (SIM-101 to SIM-103). No real children's names, photos, videos, or identifying data are used.",
+    "contains_real_child_data": false,
+    "privacy_notice": "Simulated records only (SIM-101 to SIM-103). Contains no real child data, real names, photos, videos, or identifying PII.",
     "observation_categories": [
       "General Development",
       "Behaviour",
@@ -13,7 +14,7 @@
       "Comprehension",
       "Conceptual Understanding"
     ],
-    "sparkl_materials_status": "Official SparkL curriculum materials pending staff confirmation; clearly marked [Placeholder] level labels are used.",
+    "sparkl_materials_status": "Official SparkL materials pending staff confirmation; clearly marked [Placeholder] level labels are used.",
     "needs_confirmation_from_staff": [
       "Official SparkL subject skill tier names and progression criteria (currently marked as placeholders SIM_L1, SIM_L2, SIM_L3)",
       "Official SparkL baseline, periodic, and ending assessment period schedules and naming conventions",
@@ -23,12 +24,14 @@
   },
   "students": [
     {
+      "fictional_student_id": "SIM-101",
       "student_uid": "SIM-101",
       "full_name": "Student_A [SIM]",
       "centre_id": "C01",
       "centre_label": "Centre 01 [SIM]",
       "school_grade_admin_only": "Class 5",
       "is_simulated": true,
+      "contains_real_child_data": false,
       "academic_years": [
         {
           "year_id": "2025-26",
@@ -38,7 +41,7 @@
             {
               "month_id": "2025-07",
               "month_label": "July 2025",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2025-07-03", "status": "Attended" },
                 { "date": "2025-07-05", "status": "Attended" },
                 { "date": "2025-07-10", "status": "Attended" },
@@ -55,7 +58,7 @@
             {
               "month_id": "2025-11",
               "month_label": "November 2025",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2025-11-04", "status": "Attended" },
                 { "date": "2025-11-06", "status": "Attended" },
                 { "date": "2025-11-11", "status": "Attended" },
@@ -72,25 +75,25 @@
           ],
           "subjects": {
             "Kannada": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-18", "period_label": "Starting Baseline (2025-26)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-18", "assessment_period": "Starting Baseline (2025-26)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-14", "level": "SIM_L1 [Placeholder]", "note": "Reads simple words; building sentence fluency." }
+                { "assessment_period": "Periodic Check 1 (2025-26)", "date": "2025-11-14", "level": "SIM_L1 [Placeholder]", "note": "Reads simple words; building sentence fluency." }
               ],
-              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-20", "period_label": "Ending Assessment (2025-26)" }
+              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-20", "assessment_period": "Ending Assessment (2025-26)" }
             },
             "English": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-18", "period_label": "Starting Baseline (2025-26)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-18", "assessment_period": "Starting Baseline (2025-26)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-14", "level": "Not Recorded", "note": "Student absent on periodic check date; not invented." }
+                { "assessment_period": "Periodic Check 1 (2025-26)", "date": "2025-11-14", "level": "Not Recorded", "note": "Student absent on periodic check date; not invented." }
               ],
-              "ending_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-03-20", "period_label": "Ending Assessment (2025-26)" }
+              "ending_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-03-20", "assessment_period": "Ending Assessment (2025-26)" }
             },
             "Mathematics": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-18", "period_label": "Starting Baseline (2025-26)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-18", "assessment_period": "Starting Baseline (2025-26)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-14", "level": "SIM_L2 [Placeholder]", "note": "Solves two-digit addition and subtraction reliably." }
+                { "assessment_period": "Periodic Check 1 (2025-26)", "date": "2025-11-14", "level": "SIM_L2 [Placeholder]", "note": "Solves two-digit addition and subtraction reliably." }
               ],
-              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-20", "period_label": "Ending Assessment (2025-26)" }
+              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-20", "assessment_period": "Ending Assessment (2025-26)" }
             }
           },
           "educator_observations": [
@@ -118,7 +121,7 @@
             {
               "month_id": "2026-06",
               "month_label": "June 2026",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2026-06-04", "status": "Attended" },
                 { "date": "2026-06-06", "status": "Attended" },
                 { "date": "2026-06-11", "status": "Attended" },
@@ -135,7 +138,7 @@
             {
               "month_id": "2026-07",
               "month_label": "July 2026",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2026-07-02", "status": "Attended" },
                 { "date": "2026-07-04", "status": "Attended" },
                 { "date": "2026-07-09", "status": "Attended" },
@@ -152,7 +155,7 @@
             {
               "month_id": "2026-08",
               "month_label": "August 2026",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2026-08-01", "status": "Attended" },
                 { "date": "2026-08-06", "status": "Attended" },
                 { "date": "2026-08-08", "status": "Attended" },
@@ -169,28 +172,28 @@
           ],
           "subjects": {
             "Kannada": {
-              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-15", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-15", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]", "note": "Summarizes short paragraph main idea." },
-                { "period_label": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder]", "note": "Reads story passage independently with comprehension." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]", "note": "Summarizes short paragraph main idea." },
+                { "assessment_period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder]", "note": "Reads story passage independently with comprehension." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             },
             "English": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-06-15", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-06-15", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L1 [Placeholder]", "note": "Recognizes common sight words." },
-                { "period_label": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L2 [Placeholder]", "note": "Reads simple 3-4 word sentences." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L1 [Placeholder]", "note": "Recognizes common sight words." },
+                { "assessment_period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L2 [Placeholder]", "note": "Reads simple 3-4 word sentences." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             },
             "Mathematics": {
-              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-15", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-15", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]", "note": "Accurate with multiplication tables up to 5." },
-                { "period_label": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder]", "note": "Solves word problems involving division." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]", "note": "Accurate with multiplication tables up to 5." },
+                { "assessment_period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder]", "note": "Solves word problems involving division." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             }
           },
           "educator_observations": [
@@ -213,12 +216,14 @@
       ]
     },
     {
+      "fictional_student_id": "SIM-102",
       "student_uid": "SIM-102",
       "full_name": "Student_B [SIM]",
       "centre_id": "C02",
       "centre_label": "Centre 02 [SIM]",
       "school_grade_admin_only": "Class 4",
       "is_simulated": true,
+      "contains_real_child_data": false,
       "academic_years": [
         {
           "year_id": "2025-26",
@@ -228,7 +233,7 @@
             {
               "month_id": "2025-08",
               "month_label": "August 2025",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2025-08-02", "status": "Attended" },
                 { "date": "2025-08-07", "status": "Missed" },
                 { "date": "2025-08-09", "status": "Attended" },
@@ -243,21 +248,21 @@
           ],
           "subjects": {
             "Kannada": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-19", "period_label": "Starting Baseline (2025-26)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-19", "assessment_period": "Starting Baseline (2025-26)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L2 [Placeholder]", "note": "Improved letter-blending speed." }
+                { "assessment_period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L2 [Placeholder]", "note": "Improved letter-blending speed." }
               ],
-              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-21", "period_label": "Ending Assessment (2025-26)" }
+              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-21", "assessment_period": "Ending Assessment (2025-26)" }
             },
             "English": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-19", "period_label": "Starting Baseline (2025-26)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-19", "assessment_period": "Starting Baseline (2025-26)" },
               "periodic_assessments": [],
-              "ending_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-03-21", "period_label": "Ending Assessment (2025-26)" }
+              "ending_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-03-21", "assessment_period": "Ending Assessment (2025-26)" }
             },
             "Mathematics": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-19", "period_label": "Starting Baseline (2025-26)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2025-06-19", "assessment_period": "Starting Baseline (2025-26)" },
               "periodic_assessments": [],
-              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-21", "period_label": "Ending Assessment (2025-26)" }
+              "ending_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-03-21", "assessment_period": "Ending Assessment (2025-26)" }
             }
           },
           "educator_observations": [
@@ -278,7 +283,7 @@
             {
               "month_id": "2026-06",
               "month_label": "June 2026",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2026-06-05", "status": "Attended" },
                 { "date": "2026-06-12", "status": "Attended" },
                 { "date": "2026-06-19", "status": "Attended" },
@@ -291,7 +296,7 @@
             {
               "month_id": "2026-07",
               "month_label": "July 2026",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2026-07-03", "status": "Attended" },
                 { "date": "2026-07-10", "status": "Attended" },
                 { "date": "2026-07-17", "status": "Attended" },
@@ -305,25 +310,25 @@
           ],
           "subjects": {
             "Kannada": {
-              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-16", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-16", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-10-10", "level": "SIM_L3 [Placeholder]", "note": "Strong vocabulary growth after transfer." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-10-10", "level": "SIM_L3 [Placeholder]", "note": "Strong vocabulary growth after transfer." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             },
             "English": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-06-16", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-06-16", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-10-10", "level": "SIM_L1 [Placeholder]", "note": "Practicing phonetic blends." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-10-10", "level": "SIM_L1 [Placeholder]", "note": "Practicing phonetic blends." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             },
             "Mathematics": {
-              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-16", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L2 [Placeholder]", "date": "2026-06-16", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-10-10", "level": "SIM_L2 [Placeholder]", "note": "Consistent accuracy on word problems." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-10-10", "level": "SIM_L2 [Placeholder]", "note": "Consistent accuracy on word problems." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             }
           },
           "educator_observations": [
@@ -339,12 +344,14 @@
       ]
     },
     {
+      "fictional_student_id": "SIM-103",
       "student_uid": "SIM-103",
       "full_name": "Student_C [SIM]",
       "centre_id": "C03",
       "centre_label": "Centre 03 [SIM]",
       "school_grade_admin_only": "Class 5",
       "is_simulated": true,
+      "contains_real_child_data": false,
       "missing_data_note": "Simulated missing-data test case: no 2025-26 history, empty August 2026 attendance, and unrecorded English periodic assessment.",
       "academic_years": [
         {
@@ -355,7 +362,7 @@
             {
               "month_id": "2026-07",
               "month_label": "July 2026",
-              "sessions": [
+              "attendance_dates": [
                 { "date": "2026-07-04", "status": "Attended" },
                 { "date": "2026-07-11", "status": "Missed" },
                 { "date": "2026-07-18", "status": "Missed" },
@@ -368,7 +375,7 @@
             {
               "month_id": "2026-08",
               "month_label": "August 2026",
-              "sessions": [],
+              "attendance_dates": [],
               "sessions_attended": 0,
               "sessions_missed": 0,
               "total_sessions": 0
@@ -376,23 +383,23 @@
           ],
           "subjects": {
             "Kannada": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-07-04", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-07-04", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-10-15", "level": "SIM_L2 [Placeholder]", "note": "Shows steady progress in syllable recognition." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-10-15", "level": "SIM_L2 [Placeholder]", "note": "Shows steady progress in syllable recognition." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             },
             "English": {
-              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-07-04", "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "SIM_L1 [Placeholder]", "date": "2026-07-04", "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             },
             "Mathematics": {
-              "starting_level": { "level": "Not Recorded", "date": null, "period_label": "Starting Baseline (2026-27)" },
+              "starting_level": { "level": "Not Recorded", "date": null, "assessment_period": "Starting Baseline (2026-27)" },
               "periodic_assessments": [
-                { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-10-15", "level": "SIM_L1 [Placeholder]", "note": "Baseline missed; first recorded check at Periodic 1." }
+                { "assessment_period": "Periodic Check 1 (2026-27)", "date": "2026-10-15", "level": "SIM_L1 [Placeholder]", "note": "Baseline missed; first recorded check at Periodic 1." }
               ],
-              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "period_label": "Ending Assessment (2026-27)" }
+              "ending_level": { "level": "Pending [Not Yet Assessed]", "date": null, "assessment_period": "Ending Assessment (2026-27)" }
             }
           },
           "educator_observations": []
