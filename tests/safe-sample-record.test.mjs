@@ -23,6 +23,7 @@ for (const student of dataset.students) {
   assert.ok(student.centre_label.includes("[SIM]"));
   assert.equal(student.is_simulated, true);
   assert.equal(student.contains_real_child_data, false);
+  assert.ok(Array.isArray(student.placeholder_confirmation_notes) && student.placeholder_confirmation_notes.length >= 1);
 
   for (const yr of student.academic_years) {
     for (const m of yr.attendance_by_month) {
@@ -43,4 +44,4 @@ for (const student of dataset.students) {
 }
 
 assert.deepEqual([...observedCategories].sort(), [...expectedCategories].sort());
-console.log("PASS: Safe simulated sample records verified with fictional_student_id, centre_label, attendance_dates, Kannada/English/Mathematics levels & assessment periods, all 6 observation categories, and zero real child data.");
+console.log("PASS: Safe simulated sample records verified with all 6 observation categories and placeholder confirmation notes.");
