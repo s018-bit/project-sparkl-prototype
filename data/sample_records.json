@@ -14,12 +14,12 @@
       "Comprehension",
       "Conceptual Understanding"
     ],
-    "sparkl_materials_status": "Official SparkL materials pending staff confirmation; clearly marked [Placeholder] level labels are used.",
+    "sparkl_terminology_status": "Official SparkL curriculum materials not yet available; clearly marked [Placeholder] level labels are used with confirmation notes.",
     "needs_confirmation_from_staff": [
-      "Official SparkL subject skill tier names and progression criteria (currently marked as placeholders SIM_L1, SIM_L2, SIM_L3)",
-      "Official SparkL baseline, periodic, and ending assessment period schedules and naming conventions",
-      "Official session frequency per month and attendance threshold rules across learning centres",
-      "Sub-prompts or rubric guidelines within the 6 educator observation categories"
+      "Confirm official SparkL subject skill tier labels and progression rules (currently marked as SIM_L1 [Placeholder], SIM_L2 [Placeholder], SIM_L3 [Placeholder]).",
+      "Confirm official SparkL baseline, periodic, and ending assessment period names and schedule.",
+      "Confirm official monthly session counts and attendance threshold rules per centre.",
+      "Confirm sub-prompts or rubric criteria under the 6 educator observation categories."
     ]
   },
   "students": [
@@ -32,6 +32,10 @@
       "school_grade_admin_only": "Class 5",
       "is_simulated": true,
       "contains_real_child_data": false,
+      "placeholder_confirmation_notes": [
+        "SIM_L1 [Placeholder], SIM_L2 [Placeholder], and SIM_L3 [Placeholder] are temporary level placeholders; replace once staff confirm official SparkL curriculum tier names.",
+        "Periodic Check 1 and Periodic Check 2 period labels await staff confirmation of SparkL's official assessment calendar."
+      ],
       "academic_years": [
         {
           "year_id": "2025-26",
@@ -100,12 +104,40 @@
             {
               "observation_id": "OBS-101-1",
               "date": "2025-11-15",
+              "category": "General Development",
+              "note": "Adapts well to group routines and completes tasks independently.",
+              "is_simulated": true
+            },
+            {
+              "observation_id": "OBS-101-2",
+              "date": "2025-11-22",
+              "category": "Behaviour",
+              "note": "Participates cooperatively in peer reading pairs.",
+              "is_simulated": true
+            },
+            {
+              "observation_id": "OBS-101-3",
+              "date": "2025-12-06",
+              "category": "Memory",
+              "note": "Recalls previously learned Kannada letter blends across weekly sessions.",
+              "is_simulated": true
+            },
+            {
+              "observation_id": "OBS-101-4",
+              "date": "2026-01-10",
               "category": "Language Proficiency",
               "note": "Reads short Kannada sentences aloud clearly when given unhurried time.",
               "is_simulated": true
             },
             {
-              "observation_id": "OBS-101-2",
+              "observation_id": "OBS-101-5",
+              "date": "2026-01-24",
+              "category": "Comprehension",
+              "note": "Answers 'why' and 'how' questions accurately after a short story.",
+              "is_simulated": true
+            },
+            {
+              "observation_id": "OBS-101-6",
               "date": "2026-02-10",
               "category": "Conceptual Understanding",
               "note": "Uses place-value bundles accurately to explain two-digit subtraction.",
@@ -198,14 +230,14 @@
           },
           "educator_observations": [
             {
-              "observation_id": "OBS-101-3",
+              "observation_id": "OBS-101-7",
               "date": "2026-07-19",
               "category": "Comprehension",
               "note": "Answers 'why' and 'how' questions accurately after reading a short Kannada story.",
               "is_simulated": true
             },
             {
-              "observation_id": "OBS-101-4",
+              "observation_id": "OBS-101-8",
               "date": "2026-09-15",
               "category": "Behaviour",
               "note": "Participates actively in peer reading pairs and helps organize group materials.",
@@ -224,6 +256,9 @@
       "school_grade_admin_only": "Class 4",
       "is_simulated": true,
       "contains_real_child_data": false,
+      "placeholder_confirmation_notes": [
+        "SIM_L1 [Placeholder], SIM_L2 [Placeholder], and SIM_L3 [Placeholder] are clearly marked level placeholders awaiting SparkL terminology confirmation from staff."
+      ],
       "academic_years": [
         {
           "year_id": "2025-26",
@@ -352,7 +387,9 @@
       "school_grade_admin_only": "Class 5",
       "is_simulated": true,
       "contains_real_child_data": false,
-      "missing_data_note": "Simulated missing-data test case: no 2025-26 history, empty August 2026 attendance, and unrecorded English periodic assessment.",
+      "placeholder_confirmation_notes": [
+        "Missing-data simulated case: no 2025-26 record, empty August 2026 attendance, and unrecorded baseline/periodic entries are left explicit rather than invented."
+      ],
       "academic_years": [
         {
           "year_id": "2026-27",
