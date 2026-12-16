@@ -1,0 +1,14 @@
+name: Verify Monthly & Yearly Attendance Views
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test-attendance-views:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Attendance Views & Totals Verification Tests
+        run: node tests/attendance-views.test.mjs
