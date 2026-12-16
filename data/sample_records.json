@@ -1,0 +1,75 @@
+{
+  "dataset_meta": {
+    "project": "Project SparkL (PROJ/TS4908)",
+    "task": "Task 3: Add attendance and learning records (PROJ/TS4913)",
+    "subtask": "Subtask 3: Show learning levels and assessments",
+    "is_simulated": true,
+    "contains_real_child_data": false,
+    "placeholder_policy": "Official SparkL level labels and progression rules are not yet confirmed; SIM_L1/L2/L3 [Placeholder] labels are shown as recorded without inferring or calculating skill grades."
+  },
+  "students": [
+    {
+      "fictional_student_id": "SIM-101",
+      "student_name": "Student_A [SIM]",
+      "centre_label": "Centre 01 [SIM]",
+      "school_grade_admin_only": "Class 5",
+      "academic_year": "2026-27",
+      "subjects": {
+        "Kannada": {
+          "starting_level": { "level": "SIM_L2 [Placeholder]", "period_label": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "period_label": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [
+            { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]" },
+            { "period_label": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder]" }
+          ]
+        },
+        "English": {
+          "starting_level": { "level": "SIM_L1 [Placeholder]", "period_label": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "period_label": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [
+            { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L1 [Placeholder]" },
+            { "period_label": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L2 [Placeholder]" }
+          ]
+        },
+        "Mathematics": {
+          "starting_level": { "level": "SIM_L2 [Placeholder]", "period_label": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": "Pending [Placeholder - Not Yet Assessed]", "period_label": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [
+            { "period_label": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder]" },
+            { "period_label": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder]" }
+          ]
+        }
+      }
+    },
+    {
+      "fictional_student_id": "SIM-102",
+      "student_name": "Student_B [SIM]",
+      "centre_label": "Centre 02 [SIM]",
+      "school_grade_admin_only": "Class 4",
+      "academic_year": "2025-26",
+      "subjects": {
+        "Kannada": {
+          "starting_level": { "level": "SIM_L1 [Placeholder]", "period_label": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L2 [Placeholder]", "period_label": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [
+            { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L2 [Placeholder]" }
+          ]
+        },
+        "English": {
+          "starting_level": { "level": "SIM_L1 [Placeholder]", "period_label": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L1 [Placeholder]", "period_label": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [
+            { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "Not Recorded (Absent - Not Inferred)" }
+          ]
+        },
+        "Mathematics": {
+          "starting_level": { "level": "SIM_L1 [Placeholder]", "period_label": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L2 [Placeholder]", "period_label": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [
+            { "period_label": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L1 [Placeholder]" }
+          ]
+        }
+      }
+    }
+  ]
+}
