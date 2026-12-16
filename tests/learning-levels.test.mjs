@@ -10,16 +10,16 @@ assert.equal(dataset.dataset_meta.contains_real_child_data, false);
 for (const student of dataset.students) {
   for (const subj of ["Kannada", "English", "Mathematics"]) {
     const rec = student.subjects[subj];
-    assert.ok(rec.starting_level && rec.starting_level.level && rec.starting_level.period_label, `${subj} must have starting level & period`);
-    assert.ok(rec.ending_level && rec.ending_level.level && rec.ending_level.period_label, `${subj} must have ending level & period`);
-    assert.ok(Array.isArray(rec.periodic_assessments) && rec.periodic_assessments.length >= 1, `${subj} must have periodic assessments`);
+    assert.ok(rec.starting_level.level.includes("[Placeholder") && rec.starting_level.period);
+    assert.ok(rec.ending_level.level.includes("[Placeholder") && rec.ending_level.period);
+    assert.ok(rec.periodic_assessments.length >= 1);
     for (const pa of rec.periodic_assessments) {
-      assert.ok(pa.period_label && pa.date && pa.level, `${subj} periodic check must include period_label, date, and level`);
+      assert.ok(pa.period && pa.date && pa.level.includes("[Placeholder"));
     }
   }
 }
 
-for (const pattern of [/id="learningProgressSection"/, /id="startingEndingLevelsContainer"/, /id="periodicAssessmentsContainer"/, /id="placeholderRuleNotice"/]) {
+for (const pattern of [/id="startingEndingSection"/, /id="periodicAssessmentsSection"/, /id="placeholderGuardrailNotice"/, /badge-placeholder/]) {
   assert.match(html, pattern);
 }
-console.log("PASS: Starting/ending learning levels and period-labelled periodic assessments verified for Kannada, English, and Mathematics.");
+console.log("PASS: Separate start/end levels, period-labelled periodic assessments, and [Placeholder] labels verified across Kannada, English, and Mathematics.");
