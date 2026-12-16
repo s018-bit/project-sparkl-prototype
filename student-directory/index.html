@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project SparkL — Student Record: Monthly &amp; Yearly Attendance Views [SIM]</title>
+  <style>
+    :root {
+      --navy: #16324f;
+      --teal: #1f6e7a;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 1020px; margin: 0 auto; }
+    .sim-banner {
+      background: #fff8e7; border: 1px solid #d97706; border-left: 5px solid #d97706;
+      padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; color: #78350f;
+    }
+    header {
+      background: var(--navy); color: #fff; padding: 16px 20px;
+      border-radius: 10px; margin-bottom: 14px;
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.3rem; }
+    header p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+    .card {
+      background: var(--card); padding: 16px; border-radius: 10px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .section-heading { margin: 0 0 10px; font-size: 1.05rem; color: var(--navy); }
+    .table-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: var(--navy); color: #fff; padding: 10px 12px; font-size: 0.83rem; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
+    tr.clickable-row { cursor: pointer; }
+    tr.clickable-row:hover td { background: #f0f9ff; }
+    .uid-badge {
+      font-weight: 700; color: var(--navy); background: #e0f2fe;
+      padding: 3px 8px; border-radius: 5px; font-size: 0.83rem;
+    }
+    .btn-open, .btn-tab.active {
+      background: var(--teal); color: #fff; border: 1.5px solid var(--teal);
+      padding: 8px 14px; border-radius: 7px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-back, .btn-tab {
+      background: #f8fafc; color: var(--navy); border: 1.5px solid var(--border);
+      padding: 8px 14px; border-radius: 7px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+    [hidden] { display: none !important; }
+
+    /* Personal Fields Grid */
+    .personal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .field-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; }
+    .field-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .field-value { display: block; font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-top: 3px; }
+
+    /* Attendance Views Controls & Period Banner */
+    .att-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 12px; margin-bottom: 12px;
+    }
+    .att-tabs { display: flex; gap: 8px; }
+    .att-selectors { display: flex; flex-wrap: wrap; gap: 10px; }
+    .att-selectors label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    select {
+      padding: 8px 12px; font-size: 0.9rem; border: 1.5px solid var(--border);
+      border-radius: 7px; background: #fff; min-width: 175px;
+    }
+    .period-banner {
+      background: #e0f2fe; border: 1px solid #7dd3fc; color: var(--navy);
+      padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 0.94rem;
+      margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 12px;
+      border-radius: 7px; font-size: 0.84rem; margin-bottom: 12px;
+    }
+    .badge-attended {
+      display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+    }
+    .badge-missed {
+      display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+      padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 0.82rem;
+    }
+
+    /* Totals Strip */
+    .totals-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    .total-box {
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #fff; text-align: center;
+    }
+    .total-box.attended { background: #f0fdf4; border-color: #86efac; }
+    .total-box.missed { background: #fef2f2; border-color: #fca5a5; }
+    .total-num { display: block; font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .total-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+
+    /* Calendar-Style Session Grid for Monthly View */
+    .session-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .session-tile {
+      border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #fff;
+    }
+    .session-tile.attended { border-color: #22c55e; background: #f0fdf4; }
+    .session-tile.missed { border-color: #ef4444; background: #fef2f2; }
+    .session-date { display: block; font-weight: 700; font-size: 0.92rem; color: var(--navy); margin-bottom: 5px; }
+
+    /* Empty State */
+    .empty-box {
+      text-align: center; background: #fffbeb; border: 2px dashed #f59e0b;
+      border-radius: 10px; padding: 24px 16px; color: #78350f;
+    }
+    @media (max-width: 720px) {
+      .personal-grid, .totals-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sim-banner" role="note">
+      <strong>SIMULATED DATASET NOTICE ([SIM]):</strong> Fictional records only (SIM-101 to SIM-103). Zero real child data is used. Works offline without access to real records.
+    </div>
+
+    <header>
+      <h1>Project SparkL — Student Record &amp; Attendance Views</h1>
+      <p>Monthly and yearly simulated attendance views with live session totals and empty-state handling</p>
+    </header>
+
+    <!-- VIEW 1: DIRECTORY -->
+    <main id="directoryView">
+      <div class="card">
+        <h2 class="section-heading">Select a Simulated Student Record ([SIM])</h2>
+        <div class="table-wrap">
+          <table aria-label="Simulated Student Directory">
+            <thead>
+              <tr>
+                <th>Fictional Student ID</th>
+                <th>Student Name [SIM]</th>
+                <th>Centre Label</th>
+                <th>School Grade (Admin Only)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="directoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- VIEW 2: STUDENT RECORD WITH MONTHLY & YEARLY ATTENDANCE VIEWS -->
+    <section id="profileView" hidden>
+      <div style="margin-bottom: 12px;">
+        <button id="backBtn" class="btn-back" type="button">← Back to Student List</button>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Student Record Summary (Minimal Personal Fields)</h2>
+        <div id="personalGrid" class="personal-grid"></div>
+      </div>
+
+      <section id="attendanceSection" class="card" aria-labelledby="attendanceHeading">
+        <div class="att-toolbar">
+          <div>
+            <h2 id="attendanceHeading" class="section-heading" style="margin-bottom:4px;">Student Attendance Views (Monthly &amp; Yearly)</h2>
+            <span style="font-size:0.84rem; color:var(--muted);">Switch between Monthly and Yearly views or change the period to inspect entries and totals.</span>
+          </div>
+          <div class="att-tabs" role="tablist" aria-label="Attendance View Mode">
+            <button id="btnMonthlyView" class="btn-tab active" type="button" role="tab" aria-selected="true">Monthly View</button>
+            <button id="btnYearlyView" class="btn-tab" type="button" role="tab" aria-selected="false">Yearly View</button>
+          </div>
+        </div>
+
+        <div class="att-selectors" style="margin-bottom: 12px;">
+          <div>
+            <label for="attendanceYearSelect">Academic Year</label>
+            <select id="attendanceYearSelect"></select>
+          </div>
+          <div id="monthSelectorWrap">
+            <label for="attendanceMonthSelect">Month</label>
+            <select id="attendanceMonthSelect"></select>
+          </div>
+        </div>
+
+        <!-- Clear Active Period Indicator -->
+        <div id="selectedPeriodBanner" class="period-banner" aria-live="polite"></div>
+
+        <!-- Representation Key for Attended vs Missed Sessions -->
+        <div id="attendanceLegend" class="legend-bar">
+          <strong>Session Key:</strong>
+          <span><span class="badge-attended">✓ Attended</span> = Student attended scheduled centre session</span>
+          <span><span class="badge-missed">✕ Missed</span> = Student missed scheduled centre session</span>
+        </div>
+
+        <!-- Totals Strip Computed Directly from Sample Attendance Entries -->
+        <div id="attendanceTotalsStrip" class="totals-grid"></div>
+
+        <!-- Entries Container (Calendar-style grid in Monthly View; Summary table in Yearly View) -->
+        <div id="attendanceEntriesContainer"></div>
+
+        <!-- Helpful Empty State When Period Has No Entries -->
+        <div id="attendanceEmptyState" class="empty-box" role="status" hidden>
+          <h3 id="emptyStateTitle" style="margin-top:0;">No Attendance Entries Recorded for This Period</h3>
+          <p id="emptyStateDesc">Zero sessions were logged for the selected period (0 Attended, 0 Missed, 0 Total Sessions — nothing invented).</p>
+          <button id="jumpToRecordedBtn" class="btn-open" type="button">View a Recorded Month</button>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    const FALLBACK_STUDENTS = [
+      {
+        fictional_student_id: "SIM-101",
+        student_name: "Student_A [SIM]",
+        centre_label: "Centre 01 [SIM]",
+        school_grade_admin_only: "Class 5",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2025-26",
+            centre_label: "Centre 01 [SIM]",
+            months: [
+              {
+                month_id: "2025-07",
+                month_label: "July 2025",
+                attendance_dates: [
+                  { date: "2025-07-03", status: "Attended" },
+                  { date: "2025-07-05", status: "Attended" },
+                  { date: "2025-07-10", status: "Attended" },
+                  { date: "2025-07-12", status: "Missed" },
+                  { date: "2025-07-17", status: "Attended" },
+                  { date: "2025-07-19", status: "Attended" }
+                ]
+              },
+              {
+                month_id: "2025-11",
+                month_label: "November 2025",
+                attendance_dates: [
+                  { date: "2025-11-04", status: "Attended" },
+                  { date: "2025-11-06", status: "Attended" },
+                  { date: "2025-11-11", status: "Attended" },
+                  { date: "2025-11-13", status: "Missed" },
+                  { date: "2025-11-18", status: "Attended" }
+                ]
+              }
+            ]
+          },
+          {
+            year_id: "2026-27",
+            centre_label: "Centre 01 [SIM]",
+            months: [
+              {
+                month_id: "2026-06",
+                month_label: "June 2026",
+                attendance_dates: [
+                  { date: "2026-06-04", status: "Attended" },
+                  { date: "2026-06-06", status: "Attended" },
+                  { date: "2026-06-11", status: "Attended" },
+                  { date: "2026-06-13", status: "Missed" },
+                  { date: "2026-06-18", status: "Attended" },
+                  { date: "2026-06-20", status: "Attended" }
+                ]
+              },
+              {
+                month_id: "2026-07",
+                month_label: "July 2026",
+                attendance_dates: [
+                  { date: "2026-07-02", status: "Attended" },
+                  { date: "2026-07-04", status: "Attended" },
+                  { date: "2026-07-09", status: "Attended" },
+                  { date: "2026-07-11", status: "Attended" },
+                  { date: "2026-07-16", status: "Missed" },
+                  { date: "2026-07-18", status: "Attended" },
+                  { date: "2026-07-23", status: "Attended" },
+                  { date: "2026-07-25", status: "Attended" }
+                ]
+              },
+              {
+                month_id: "2026-08",
+                month_label: "August 2026",
+                attendance_dates: [
+                  { date: "2026-08-01", status: "Attended" },
+                  { date: "2026-08-06", status: "Attended" },
+                  { date: "2026-08-08", status: "Attended" },
+                  { date: "2026-08-13", status: "Attended" },
+                  { date: "2026-08-20", status: "Attended" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        fictional_student_id: "SIM-102",
+        student_name: "Student_B [SIM]",
+        centre_label: "Centre 02 [SIM]",
+        school_grade_admin_only: "Class 4",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2026-27",
+            centre_label: "Centre 02 [SIM]",
+            months: [
+              {
+                month_id: "2026-07",
+                month_label: "July 2026",
+                attendance_dates: [
+                  { date: "2026-07-03", status: "Attended" },
+                  { date: "2026-07-10", status: "Missed" },
+                  { date: "2026-07-17", status: "Attended" },
+                  { date: "2026-07-24", status: "Attended" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        fictional_student_id: "SIM-103",
+        student_name: "Student_C [SIM]",
+        centre_label: "Centre 03 [SIM]",
+        school_grade_admin_only: "Class 5",
+        is_simulated: true,
+        academic_years: [
+          {
+            year_id: "2026-27",
+            centre_label: "Centre 03 [SIM]",
+            months: [
+              {
+                month_id: "2026-07",
+                month_label: "July 2026",
+                attendance_dates: [
+                  { date: "2026-07-04", status: "Attended" },
+                  { date: "2026-07-11", status: "Missed" },
+                  { date: "2026-07-18", status: "Missed" },
+                  { date: "2026-07-25", status: "Attended" }
+                ]
+              },
+              {
+                month_id: "2026-08",
+                month_label: "August 2026",
+                attendance_dates: []
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let students = [...FALLBACK_STUDENTS];
+    let activeStudent = null;
+    let attendanceMode = "monthly"; // "monthly" | "yearly"
+
+    const directoryView = document.getElementById("directoryView");
+    const profileView = document.getElementById("profileView");
+    const directoryBody = document.getElementById("directoryBody");
+    const personalGrid = document.getElementById("personalGrid");
+    const btnMonthlyView = document.getElementById("btnMonthlyView");
+    const btnYearlyView = document.getElementById("btnYearlyView");
+    const attendanceYearSelect = document.getElementById("attendanceYearSelect");
+    const attendanceMonthSelect = document.getElementById("attendanceMonthSelect");
+    const monthSelectorWrap = document.getElementById("monthSelectorWrap");
+    const selectedPeriodBanner = document.getElementById("selectedPeriodBanner");
+    const attendanceTotalsStrip = document.getElementById("attendanceTotalsStrip");
+    const attendanceEntriesContainer = document.getElementById("attendanceEntriesContainer");
+    const attendanceEmptyState = document.getElementById("attendanceEmptyState");
+    const emptyStateTitle = document.getElementById("emptyStateTitle");
+    const emptyStateDesc = document.getElementById("emptyStateDesc");
+
+    function summarizeEntries(entries) {
+      const attended = entries.filter((e) => e.status === "Attended").length;
+      const missed = entries.filter((e) => e.status === "Missed").length;
+      const total = attended + missed;
+      const rate = total > 0 ? Math.round((attended / total) * 100) + "%" : "N/A";
+      return { attended, missed, total, rate };
+    }
+
+    function renderTotalsStrip(summary) {
+      attendanceTotalsStrip.innerHTML = `
+        <div class="total-box attended">
+          <span class="total-num">${summary.attended}</span>
+          <span class="total-lbl">Attended Sessions</span>
+        </div>
+        <div class="total-box missed">
+          <span class="total-num">${summary.missed}</span>
+          <span class="total-lbl">Missed Sessions</span>
+        </div>
+        <div class="total-box">
+          <span class="total-num">${summary.total}</span>
+          <span class="total-lbl">Total Sessions</span>
+        </div>
+        <div class="total-box">
+          <span class="total-num">${summary.rate}</span>
+          <span class="total-lbl">Attendance Rate</span>
+        </div>
+      `;
+    }
+
+    function populateMonthsForSelectedYear() {
+      if (!activeStudent) return;
+      const yearObj = activeStudent.academic_years.find((y) => y.year_id === attendanceYearSelect.value);
+      const months = yearObj ? yearObj.months : [];
+      attendanceMonthSelect.innerHTML = months
+        .map((m) => `<option value="${m.month_id}">${m.month_label} (${m.attendance_dates.length} sessions)</option>`)
+        .join("") + `<option value="EMPTY_PERIOD">September 2026 (0 sessions — Empty Test)</option>`;
+    }
+
+    function renderAttendanceView() {
+      if (!activeStudent) return;
+      const yearObj = activeStudent.academic_years.find((y) => y.year_id === attendanceYearSelect.value);
+      const months = yearObj ? yearObj.months : [];
+
+      btnMonthlyView.classList.toggle("active", attendanceMode === "monthly");
+      btnMonthlyView.setAttribute("aria-selected", String(attendanceMode === "monthly"));
+      btnYearlyView.classList.toggle("active", attendanceMode === "yearly");
+      btnYearlyView.setAttribute("aria-selected", String(attendanceMode === "yearly"));
+      monthSelectorWrap.hidden = attendanceMode === "yearly";
+
+      if (attendanceMode === "monthly") {
+        const selectedMonthId = attendanceMonthSelect.value;
+        const monthObj = months.find((m) => m.month_id === selectedMonthId);
+        const entries = monthObj ? monthObj.attendance_dates : [];
+        const periodTitle = monthObj ? `${monthObj.month_label} (${monthObj.month_id})` : "September 2026 (No Entries)";
+
+        selectedPeriodBanner.innerHTML = `
+          <span>Active View: Monthly Attendance View</span>
+          <span>Selected Period: ${periodTitle} | Academic Year: ${yearObj ? yearObj.year_id : "N/A"}</span>
+        `;
+
+        const summary = summarizeEntries(entries);
+        renderTotalsStrip(summary);
+
+        if (entries.length === 0) {
+          attendanceEntriesContainer.innerHTML = "";
+          attendanceEmptyState.hidden = false;
+          emptyStateTitle.textContent = `No Attendance Entries Recorded for ${periodTitle}`;
+          emptyStateDesc.textContent = `0 sessions were recorded for ${activeStudent.student_name} (${activeStudent.fictional_student_id}) in ${periodTitle}. Displayed totals show 0 Attended, 0 Missed, and 0 Total Sessions.`;
+          return;
+        }
+
+        attendanceEmptyState.hidden = true;
+        attendanceEntriesContainer.innerHTML = `
+          <div class="session-grid" role="list" aria-label="Dated attendance sessions for ${periodTitle}">
+            ${entries.map((entry) => {
+              const isAttended = entry.status === "Attended";
+              return `
+                <div class="session-tile ${isAttended ? "attended" : "missed"}" role="listitem">
+                  <span class="session-date">${entry.date}</span>
+                  <span class="${isAttended ? "badge-attended" : "badge-missed"}">${isAttended ? "✓ Attended" : "✕ Missed"}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        // YEARLY VIEW
+        selectedPeriodBanner.innerHTML = `
+          <span>Active View: Yearly Attendance View</span>
+          <span>Selected Academic Year: ${yearObj ? yearObj.year_id : "N/A"} (${yearObj ? yearObj.centre_label : ""})</span>
+        `;
+
+        const allYearEntries = months.flatMap((m) => m.attendance_dates);
+        const yearSummary = summarizeEntries(allYearEntries);
+        renderTotalsStrip(yearSummary);
+
+        if (allYearEntries.length === 0) {
+          attendanceEntriesContainer.innerHTML = "";
+          attendanceEmptyState.hidden = false;
+          emptyStateTitle.textContent = `No Yearly Attendance Entries for ${yearObj ? yearObj.year_id : "Selected Year"}`;
+          return;
+        }
+
+        attendanceEmptyState.hidden = true;
+        const rowsHtml = months.map((m) => {
+          const ms = summarizeEntries(m.attendance_dates);
+          return `
+            <tr>
+              <td><strong>${m.month_label}</strong> (${m.month_id})</td>
+              <td><span class="badge-attended">✓ ${ms.attended} Attended</span></td>
+              <td><span class="badge-missed">✕ ${ms.missed} Missed</span></td>
+              <td><strong>${ms.total}</strong></td>
+              <td>${ms.rate}</td>
+            </tr>
+          `;
+        }).join("");
+
+        attendanceEntriesContainer.innerHTML = `
+          <div class="table-wrap">
+            <table aria-label="Yearly attendance summary for ${yearObj.year_id}">
+              <thead>
+                <tr>
+                  <th>Month in ${yearObj.year_id}</th>
+                  <th>Attended Sessions</th>
+                  <th>Missed Sessions</th>
+                  <th>Total Sessions</th>
+                  <th>Attendance Rate</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+                <tr style="background:#f0f9ff; font-weight:700;">
+                  <td>Yearly Total (${yearObj.year_id})</td>
+                  <td>✓ ${yearSummary.attended} Attended</td>
+                  <td>✕ ${yearSummary.missed} Missed</td>
+                  <td>${yearSummary.total} Sessions</td>
+                  <td>${yearSummary.rate}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function openStudentRecord(uid) {
+      activeStudent = students.find((s) => s.fictional_student_id === uid);
+      if (!activeStudent) return;
+
+      directoryView.hidden = true;
+      profileView.hidden = false;
+
+      personalGrid.innerHTML = `
+        <div class="field-box"><span class="field-label">Fictional Student ID</span><span class="field-value">${activeStudent.fictional_student_id}</span></div>
+        <div class="field-box"><span class="field-label">Student Name [SIM]</span><span class="field-value">${activeStudent.student_name}</span></div>
+        <div class="field-box"><span class="field-label">Centre Label</span><span class="field-value">${activeStudent.centre_label}</span></div>
+        <div class="field-box"><span class="field-label">School Grade (Admin Only)</span><span class="field-value">${activeStudent.school_grade_admin_only}</span></div>
+      `;
+
+      // Default to most recent academic year (2026-27)
+      const years = activeStudent.academic_years;
+      attendanceYearSelect.innerHTML = years.map((y) => `<option value="${y.year_id}">${y.year_id} (${y.centre_label})</option>`).join("");
+      attendanceYearSelect.value = years[years.length - 1].year_id;
+
+      populateMonthsForSelectedYear();
+      renderAttendanceView();
+    }
+
+    function renderDirectory() {
+      directoryBody.innerHTML = students.map((s) => `
+        <tr class="clickable-row" data-uid="${s.fictional_student_id}">
+          <td><span class="uid-badge">${s.fictional_student_id}</span></td>
+          <td><strong>${s.student_name}</strong></td>
+          <td>${s.centre_label}</td>
+          <td>${s.school_grade_admin_only}</td>
+          <td><button class="btn-open" type="button" data-uid="${s.fictional_student_id}">Open Attendance Record →</button></td>
+        </tr>
+      `).join("");
+    }
+
+    directoryBody.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-uid]");
+      if (target) openStudentRecord(target.dataset.uid);
+    });
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      profileView.hidden = true;
+      directoryView.hidden = false;
+    });
+
+    btnMonthlyView.addEventListener("click", () => { attendanceMode = "monthly"; renderAttendanceView(); });
+    btnYearlyView.addEventListener("click", () => { attendanceMode = "yearly"; renderAttendanceView(); });
+    attendanceYearSelect.addEventListener("change", () => { populateMonthsForSelectedYear(); renderAttendanceView(); });
+    attendanceMonthSelect.addEventListener("change", renderAttendanceView);
+    document.getElementById("jumpToRecordedBtn").addEventListener("click", () => {
+      if (!activeStudent) return;
+      const yearObj = activeStudent.academic_years.find((y) => y.year_id === attendanceYearSelect.value);
+      const firstRecorded = yearObj && yearObj.months.find((m) => m.attendance_dates.length > 0);
+      if (firstRecorded) {
+        attendanceMonthSelect.value = firstRecorded.month_id;
+        renderAttendanceView();
+      }
+    });
+
+    async function init() {
+      try {
+        const res = await fetch("../data/sample_records.json");
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.students) && data.students.length > 0) students = data.students;
+        }
+      } catch (_) {}
+      renderDirectory();
+    }
+
+    init();
+  </script>
+</body>
+</html>
