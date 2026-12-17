@@ -1,0 +1,14 @@
+name: Verify Centre Filter & Restore All Records
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test-centre-filter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Centre Filter & Clear Restoration Tests
+        run: node tests/centre-filter.test.mjs
