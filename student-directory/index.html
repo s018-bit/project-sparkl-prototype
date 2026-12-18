@@ -19,13 +19,15 @@
     td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
     label { display: block; font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 9px 11px; font-size: 0.93rem; border: 1.5px solid var(--border); border-radius: 7px; margin-bottom: 11px; background: #fff; }
+    .linked-box { background: #f0f9ff; border: 1px solid #7dd3fc; color: #0c4a6e; padding: 8px 11px; border-radius: 7px; font-size: 0.88rem; font-weight: 700; margin-bottom: 11px; }
     .btn-primary { background: var(--teal); color: #fff; border: none; padding: 9px 15px; border-radius: 7px; font-weight: 700; cursor: pointer; }
     .btn-back { background: #f8fafc; color: var(--navy); border: 1.5px solid var(--border); padding: 8px 14px; border-radius: 7px; font-weight: 700; cursor: pointer; }
     .save-msg { background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 8px 12px; border-radius: 7px; font-weight: 600; margin-top: 10px; font-size: 0.88rem; }
     .obs-item { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; }
-    .obs-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .obs-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
     .cat-badge { display: inline-block; background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
-    .obs-date { font-size: 0.83rem; font-weight: 700; color: var(--muted); }
+    .student-link-badge { display: inline-block; background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .obs-date { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
     .hint { font-size: 0.82rem; color: var(--muted); margin: -6px 0 10px; }
     .empty-note { background: #f8fafc; border: 1.5px dashed var(--border); border-radius: 8px; padding: 18px; text-align: center; color: var(--muted); }
     [hidden] { display: none !important; }
@@ -40,7 +42,7 @@
 
     <header>
       <h1>Project SparkL — Structured Educator Observations</h1>
-      <div>Add and read dated learning observations in plain language under six clear areas</div>
+      <div>Add and read dated learning observations tied to a simulated student record under six clear areas</div>
     </header>
 
     <main id="directoryView">
@@ -60,6 +62,11 @@
       <div class="layout-grid">
         <form id="observationForm" class="card" aria-labelledby="formHeading">
           <h2 id="formHeading" style="margin-top:0;color:var(--navy);font-size:1.08rem;">Add a New Observation</h2>
+
+          <label for="obsStudentId">Linked Simulated Student Record</label>
+          <div id="linkedStudentLabel" class="linked-box">Not selected</div>
+          <input id="obsStudentId" type="hidden" />
+
           <label for="obsCategory">Observation Area (Category)</label>
           <select id="obsCategory" required>
             <option value="">Select an area...</option>
@@ -129,11 +136,24 @@
     }
 
     function renderObservations() {
+      const student = getStudent(activeStudentId);
       const filter = document.getElementById("filterCategory").value;
       const items = getObsForStudent(activeStudentId).filter((o) => filter === "ALL" || o.category === filter);
       document.getElementById("obsCount").textContent = String(items.length);
       document.getElementById("observationsList").innerHTML = items.length
-        ? items.map((o) => `<article class="obs-item"><div class="obs-meta"><span class="cat-badge">${esc(o.category)}</span><span class="obs-date">${esc(o.date)} • ${esc(o.student_id || activeStudentId)}</span></div><div>${esc(o.note)}</div></article>`).join("")
+        ? items.map((o) => {
+            const linkedId = o.student_id || activeStudentId;
+            const linkedName = student ? student.student_name : linkedId;
+            const linkedCentre = student ? student.centre_label : "";
+            return `<article class="obs-item" data-student-id="${esc(linkedId)}">
+              <div class="obs-meta">
+                <span class="cat-badge">Category: ${esc(o.category)}</span>
+                <span class="student-link-badge">Student Record: ${esc(linkedName)} (${esc(linkedId)})</span>
+                <span class="obs-date">Date: ${esc(o.date)}${linkedCentre ? " • " + esc(linkedCentre) : ""}</span>
+              </div>
+              <div class="obs-note">${esc(o.note)}</div>
+            </article>`;
+          }).join("")
         : `<div class="empty-note">No saved observations match this area yet. Add one using the form on the left.</div>`;
     }
 
@@ -141,6 +161,8 @@
       const s = getStudent(uid);
       if (!s) return;
       activeStudentId = uid;
+      document.getElementById("obsStudentId").value = uid;
+      document.getElementById("linkedStudentLabel").textContent = `${s.student_name} (${s.fictional_student_id}) — ${s.centre_label} [SIM]`;
       document.getElementById("directoryView").hidden = true;
       document.getElementById("recordView").hidden = false;
       document.getElementById("saveMessage").hidden = true;
@@ -151,22 +173,24 @@
 
     document.getElementById("observationForm").addEventListener("submit", (e) => {
       e.preventDefault();
+      const studentId = document.getElementById("obsStudentId").value.trim() || activeStudentId;
       const category = document.getElementById("obsCategory").value.trim();
       const date = document.getElementById("obsDate").value.trim();
       const note = document.getElementById("obsNote").value.trim();
-      if (!activeStudentId || !category || !date || !note) return;
+      if (!studentId || !category || !date || !note) return;
 
-      const entry = { observation_id: `OBS-NEW-${Date.now()}`, student_id: activeStudentId, date, category, note, is_simulated: true };
+      const entry = { observation_id: `OBS-NEW-${Date.now()}`, student_id: studentId, date, category, note, is_simulated: true };
       const store = loadSaved();
-      store[activeStudentId] = [entry, ...(store[activeStudentId] || [])];
+      store[studentId] = [entry, ...(store[studentId] || [])];
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
 
       document.getElementById("observationForm").reset();
+      document.getElementById("obsStudentId").value = studentId;
       document.getElementById("obsDate").value = date;
       document.getElementById("filterCategory").value = "ALL";
       renderObservations();
       const msg = document.getElementById("saveMessage");
-      msg.textContent = `Saved under "${category}" for ${activeStudentId} on ${date}.`;
+      msg.textContent = `Saved in Student Record ${studentId} — Category: "${category}" — Date: ${date}.`;
       msg.hidden = false;
     });
 
