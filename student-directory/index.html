@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project SparkL — Educator Observations [SIM]</title>
+  <title>Project SparkL — Educator Notes [SIM]</title>
   <style>
     :root { --navy: #16324f; --teal: #1f6e7a; --bg: #f4f7fa; --card: #ffffff; --border: #cbd5e1; --text: #1e293b; --muted: #475569; }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -13,11 +13,12 @@
     header { background: var(--navy); color: #fff; padding: 16px 20px; border-radius: 10px; margin-bottom: 14px; }
     header h1 { margin: 0 0 4px; font-size: 1.3rem; }
     .card { background: var(--card); padding: 16px 18px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
-    .layout-grid { display: grid; grid-template-columns: 380px 1fr; gap: 16px; align-items: start; }
+    .layout-grid { display: grid; grid-template-columns: 390px 1fr; gap: 16px; align-items: start; }
     table { width: 100%; border-collapse: collapse; text-align: left; }
     th { background: var(--navy); color: #fff; padding: 9px 11px; font-size: 0.86rem; }
     td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; }
-    label { display: block; font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 4px; }
+    label { display: block; font-weight: 700; font-size: 0.9rem; color: var(--navy); margin-bottom: 3px; }
+    .field-help { font-size: 0.8rem; color: var(--muted); margin: 0 0 5px; }
     input, select, textarea { width: 100%; padding: 9px 11px; font-size: 0.93rem; border: 1.5px solid var(--border); border-radius: 7px; margin-bottom: 11px; background: #fff; }
     .linked-box { background: #f0f9ff; border: 1px solid #7dd3fc; color: #0c4a6e; padding: 8px 11px; border-radius: 7px; font-size: 0.88rem; font-weight: 700; margin-bottom: 11px; }
     .btn-primary { background: var(--teal); color: #fff; border: none; padding: 9px 15px; border-radius: 7px; font-weight: 700; cursor: pointer; }
@@ -28,7 +29,8 @@
     .cat-badge { display: inline-block; background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .student-link-badge { display: inline-block; background: #ede9fe; color: #4c1d95; border: 1px solid #c4b5fd; padding: 2px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
     .obs-date { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
-    .hint { font-size: 0.82rem; color: var(--muted); margin: -6px 0 10px; }
+    .guide-list { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.82rem; color: var(--muted); }
+    .guide-list strong { color: var(--navy); }
     .empty-note { background: #f8fafc; border: 1.5px dashed var(--border); border-radius: 8px; padding: 18px; text-align: center; color: var(--muted); }
     [hidden] { display: none !important; }
     @media (max-width: 820px) { .layout-grid { grid-template-columns: 1fr; } }
@@ -37,19 +39,19 @@
 <body>
   <div class="container">
     <div id="privacyNotice" class="safe-banner" role="note">
-      <strong>SAFE SAMPLE NOTICE ([SIM]):</strong> Fictional records only (<code>SIM-101</code>, <code>SIM-102</code>). Do not type real child names, addresses, phone numbers, photos, or sensitive details.
+      <strong>Practice Data Only ([SIM]):</strong> These are made-up student records (<code>SIM-101</code>, <code>SIM-102</code>). Do not write real child names, addresses, phone numbers, photos, or personal details.
     </div>
 
     <header>
-      <h1>Project SparkL — Structured Educator Observations</h1>
-      <div>Add and read dated learning observations tied to a simulated student record under six clear areas</div>
+      <h1>Project SparkL — Teacher Observation Notes</h1>
+      <div>Write short, everyday notes linked to a practice student, a date, and one of six learning areas</div>
     </header>
 
     <main id="directoryView">
       <div class="card">
-        <h2 style="margin-top:0;color:var(--navy);">Choose a Simulated Student Record ([SIM])</h2>
+        <h2 style="margin-top:0;color:var(--navy);">Pick a Practice Student Record</h2>
         <table>
-          <thead><tr><th>Student ID</th><th>Label</th><th>Centre</th><th>Saved Notes</th><th>Action</th></tr></thead>
+          <thead><tr><th>Student ID</th><th>Practice Label</th><th>Learning Centre</th><th>Saved Notes</th><th>Action</th></tr></thead>
           <tbody id="directoryBody"></tbody>
         </table>
       </div>
@@ -61,46 +63,53 @@
 
       <div class="layout-grid">
         <form id="observationForm" class="card" aria-labelledby="formHeading">
-          <h2 id="formHeading" style="margin-top:0;color:var(--navy);font-size:1.08rem;">Add a New Observation</h2>
+          <h2 id="formHeading" style="margin-top:0;color:var(--navy);font-size:1.08rem;">Write a New Note</h2>
 
-          <label for="obsStudentId">Linked Simulated Student Record</label>
-          <div id="linkedStudentLabel" class="linked-box">Not selected</div>
+          <label for="obsStudentId">Which student record is this note for?</label>
+          <div id="linkedStudentLabel" class="linked-box">No student chosen yet</div>
           <input id="obsStudentId" type="hidden" />
 
-          <label for="obsCategory">Observation Area (Category)</label>
+          <label for="obsCategory">Which learning area is this note about?</label>
+          <p class="field-help">Pick the closest match from the six areas below.</p>
           <select id="obsCategory" required>
-            <option value="">Select an area...</option>
-            <option value="General Development">General Development</option>
-            <option value="Behaviour">Behaviour</option>
-            <option value="Memory">Memory</option>
-            <option value="Language Proficiency">Language Proficiency</option>
-            <option value="Comprehension">Comprehension</option>
-            <option value="Conceptual Understanding">Conceptual Understanding</option>
+            <option value="">Choose one area...</option>
+            <option value="General Development">General Development — everyday habits &amp; participation</option>
+            <option value="Behaviour">Behaviour — how the child interacts &amp; follows class routines</option>
+            <option value="Memory">Memory — remembering words, steps, or past lessons</option>
+            <option value="Language Proficiency">Language Proficiency — speaking, reading &amp; writing</option>
+            <option value="Comprehension">Comprehension — understanding what was read or heard</option>
+            <option value="Conceptual Understanding">Conceptual Understanding — grasping the "why" behind ideas</option>
           </select>
 
-          <label for="obsDate">Date of Observation</label>
+          <label for="obsDate">Day you noticed this</label>
           <input id="obsDate" type="date" required value="2026-12-18" />
 
-          <label for="obsNote">Observation Note (Plain Language)</label>
-          <textarea id="obsNote" rows="4" required maxlength="400" placeholder="Example: Reads short Kannada sentences aloud calmly during pair practice."></textarea>
-          <p class="hint">Keep notes short and objective. Do not add sensitive or identifying details.</p>
+          <label for="obsNote">What did you notice?</label>
+          <p class="field-help">Write 1–2 short, plain sentences. Avoid real names or personal details.</p>
+          <textarea id="obsNote" rows="4" required maxlength="400" placeholder="Example: Read two short Kannada sentences aloud calmly with a partner."></textarea>
 
-          <button class="btn-primary" type="submit">Save Observation to Record</button>
+          <button class="btn-primary" type="submit">Save Note to This Student</button>
           <div id="saveMessage" class="save-msg" role="status" hidden></div>
         </form>
 
         <section id="observationsRecordView" class="card" aria-labelledby="listHeading">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <h2 id="listHeading" style="margin:0;color:var(--navy);font-size:1.08rem;">Saved Observations (<span id="obsCount">0</span>)</h2>
-            <select id="filterCategory" aria-label="Filter saved observations by area" style="width:auto;margin:0;min-width:190px;">
-              <option value="ALL">All 6 Areas</option>
-              <option value="General Development">General Development</option>
-              <option value="Behaviour">Behaviour</option>
-              <option value="Memory">Memory</option>
-              <option value="Language Proficiency">Language Proficiency</option>
-              <option value="Comprehension">Comprehension</option>
-              <option value="Conceptual Understanding">Conceptual Understanding</option>
-            </select>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <h2 id="listHeading" style="margin:0;color:var(--navy);font-size:1.08rem;">Notes Saved for This Student (<span id="obsCount">0</span>)</h2>
+            <div>
+              <label for="filterCategory" style="font-size:0.78rem;margin-bottom:2px;">Show area:</label>
+              <select id="filterCategory" aria-label="Show notes for one learning area" style="width:auto;margin:0;min-width:190px;">
+                <option value="ALL">All 6 areas</option>
+                <option value="General Development">General Development</option>
+                <option value="Behaviour">Behaviour</option>
+                <option value="Memory">Memory</option>
+                <option value="Language Proficiency">Language Proficiency</option>
+                <option value="Comprehension">Comprehension</option>
+                <option value="Conceptual Understanding">Conceptual Understanding</option>
+              </select>
+            </div>
+          </div>
+          <div class="guide-list" aria-label="Plain-language meaning of each area">
+            <strong>Area guide:</strong> General Development (daily habits) • Behaviour (class conduct) • Memory (recall) • Language Proficiency (speaking/reading) • Comprehension (understanding meaning) • Conceptual Understanding (knowing why it works)
           </div>
           <div id="observationsList"></div>
         </section>
@@ -109,7 +118,82 @@
   </div>
 
   <script>
+    // [PURE_HELPERS_START]
     const STORAGE_KEY = "sparkl_sim_observations_v1";
+    const AREA_OPTIONS = [
+      "General Development",
+      "Behaviour",
+      "Memory",
+      "Language Proficiency",
+      "Comprehension",
+      "Conceptual Understanding"
+    ];
+
+    function esc(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function loadSavedMap(storage) {
+      try {
+        const raw = storage ? storage.getItem(STORAGE_KEY) : null;
+        return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveObservationEntry(storage, studentId, input) {
+      const category = String(input.category || "").trim();
+      const date = String(input.date || "").trim();
+      const note = String(input.note || "").trim();
+      if (!studentId || !category || !date || !note) return null;
+      if (!AREA_OPTIONS.includes(category)) return null;
+
+      const entry = {
+        observation_id: "OBS-NEW-" + Date.now(),
+        student_id: studentId,
+        date,
+        category,
+        note,
+        is_simulated: true
+      };
+      const store = loadSavedMap(storage);
+      store[studentId] = [entry, ...(store[studentId] || [])];
+      if (storage) {
+        try { storage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+      }
+      return entry;
+    }
+
+    function getObservationsForStudent(storage, studentsList, studentId) {
+      const student = studentsList.find((s) => s.fictional_student_id === studentId);
+      const base = student ? (student.educator_observations || []) : [];
+      const saved = loadSavedMap(storage)[studentId] || [];
+      return [...saved, ...base].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+
+    function buildObservationCardHtml(obs, student, fallbackId) {
+      const linkedId = obs.student_id || fallbackId;
+      const linkedName = student ? student.student_name : linkedId;
+      const linkedCentre = student ? student.centre_label : "";
+      return `<article class="obs-item" data-student-id="${esc(linkedId)}">
+        <div class="obs-meta">
+          <span class="cat-badge">Area: ${esc(obs.category)}</span>
+          <span class="student-link-badge">Student: ${esc(linkedName)} (${esc(linkedId)})</span>
+          <span class="obs-date">Date: ${esc(obs.date)}${linkedCentre ? " • " + esc(linkedCentre) : ""}</span>
+        </div>
+        <div class="obs-note">${esc(obs.note)}</div>
+      </article>`;
+    }
+
+    function buildObservationsListHtml(items, student, fallbackId) {
+      if (!items.length) {
+        return `<div class="empty-note">No saved notes match this area yet. Write one using the form on the left.</div>`;
+      }
+      return items.map((obs) => buildObservationCardHtml(obs, student, fallbackId)).join("");
+    }
+    // [PURE_HELPERS_END]
+
     const FALLBACK = [{
       fictional_student_id: "SIM-101", student_name: "Student_A [SIM]", centre_label: "Centre 01 [SIM]", is_simulated: true,
       educator_observations: [
@@ -120,17 +204,13 @@
 
     let students = [...FALLBACK], activeStudentId = null;
 
-    function loadSaved() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (_) { return {}; } }
+    function browserStorage() { try { return window.localStorage; } catch (_) { return null; } }
     function getStudent(id) { return students.find((s) => s.fictional_student_id === id); }
-    function getObsForStudent(id) {
-      const s = getStudent(id), base = s ? (s.educator_observations || []) : [];
-      return [...(loadSaved()[id] || []), ...base].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    }
-    function esc(str) { return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
     function renderDirectory() {
+      const store = browserStorage();
       document.getElementById("directoryBody").innerHTML = students.map((s) => {
-        const count = getObsForStudent(s.fictional_student_id).length;
+        const count = getObservationsForStudent(store, students, s.fictional_student_id).length;
         return `<tr><td><strong>${esc(s.fictional_student_id)}</strong></td><td>${esc(s.student_name)}</td><td>${esc(s.centre_label)}</td><td>${count}</td><td><button class="btn-primary" type="button" data-uid="${esc(s.fictional_student_id)}">Open Notes →</button></td></tr>`;
       }).join("");
     }
@@ -138,23 +218,10 @@
     function renderObservations() {
       const student = getStudent(activeStudentId);
       const filter = document.getElementById("filterCategory").value;
-      const items = getObsForStudent(activeStudentId).filter((o) => filter === "ALL" || o.category === filter);
+      const items = getObservationsForStudent(browserStorage(), students, activeStudentId)
+        .filter((o) => filter === "ALL" || o.category === filter);
       document.getElementById("obsCount").textContent = String(items.length);
-      document.getElementById("observationsList").innerHTML = items.length
-        ? items.map((o) => {
-            const linkedId = o.student_id || activeStudentId;
-            const linkedName = student ? student.student_name : linkedId;
-            const linkedCentre = student ? student.centre_label : "";
-            return `<article class="obs-item" data-student-id="${esc(linkedId)}">
-              <div class="obs-meta">
-                <span class="cat-badge">Category: ${esc(o.category)}</span>
-                <span class="student-link-badge">Student Record: ${esc(linkedName)} (${esc(linkedId)})</span>
-                <span class="obs-date">Date: ${esc(o.date)}${linkedCentre ? " • " + esc(linkedCentre) : ""}</span>
-              </div>
-              <div class="obs-note">${esc(o.note)}</div>
-            </article>`;
-          }).join("")
-        : `<div class="empty-note">No saved observations match this area yet. Add one using the form on the left.</div>`;
+      document.getElementById("observationsList").innerHTML = buildObservationsListHtml(items, student, activeStudentId);
     }
 
     function openRecord(uid) {
@@ -162,35 +229,32 @@
       if (!s) return;
       activeStudentId = uid;
       document.getElementById("obsStudentId").value = uid;
-      document.getElementById("linkedStudentLabel").textContent = `${s.student_name} (${s.fictional_student_id}) — ${s.centre_label} [SIM]`;
+      document.getElementById("linkedStudentLabel").textContent = `${s.student_name} (${s.fictional_student_id}) — ${s.centre_label}`;
       document.getElementById("directoryView").hidden = true;
       document.getElementById("recordView").hidden = false;
       document.getElementById("saveMessage").hidden = true;
       document.getElementById("filterCategory").value = "ALL";
-      document.getElementById("studentBanner").innerHTML = `<strong>${esc(s.student_name)}</strong> (${esc(s.fictional_student_id)}) &nbsp;|&nbsp; ${esc(s.centre_label)} &nbsp;|&nbsp; Simulated Record Only`;
+      document.getElementById("studentBanner").innerHTML = `<strong>${esc(s.student_name)}</strong> (${esc(s.fictional_student_id)}) &nbsp;|&nbsp; ${esc(s.centre_label)} &nbsp;|&nbsp; Practice Record Only`;
       renderObservations();
     }
 
     document.getElementById("observationForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const studentId = document.getElementById("obsStudentId").value.trim() || activeStudentId;
-      const category = document.getElementById("obsCategory").value.trim();
-      const date = document.getElementById("obsDate").value.trim();
-      const note = document.getElementById("obsNote").value.trim();
-      if (!studentId || !category || !date || !note) return;
-
-      const entry = { observation_id: `OBS-NEW-${Date.now()}`, student_id: studentId, date, category, note, is_simulated: true };
-      const store = loadSaved();
-      store[studentId] = [entry, ...(store[studentId] || [])];
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+      const saved = saveObservationEntry(browserStorage(), studentId, {
+        category: document.getElementById("obsCategory").value,
+        date: document.getElementById("obsDate").value,
+        note: document.getElementById("obsNote").value
+      });
+      if (!saved) return;
 
       document.getElementById("observationForm").reset();
       document.getElementById("obsStudentId").value = studentId;
-      document.getElementById("obsDate").value = date;
+      document.getElementById("obsDate").value = saved.date;
       document.getElementById("filterCategory").value = "ALL";
       renderObservations();
       const msg = document.getElementById("saveMessage");
-      msg.textContent = `Saved in Student Record ${studentId} — Category: "${category}" — Date: ${date}.`;
+      msg.textContent = `Saved to ${studentId} under "${saved.category}" for ${saved.date}. It now appears in the list on the right.`;
       msg.hidden = false;
     });
 
