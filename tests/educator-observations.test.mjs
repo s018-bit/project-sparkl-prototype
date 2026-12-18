@@ -34,7 +34,21 @@ assert.deepEqual([...seen].sort(), [...requiredCategories].sort());
 for (const cat of requiredCategories) {
   assert.ok(html.includes(`value="${cat}"`), `Form must include category: ${cat}`);
 }
-for (const pat of [/id="observationForm"/, /id="obsCategory"/, /id="obsDate"/, /id="obsNote"/, /id="observationsList"/, /class="cat-badge"/, /localStorage\.setItem/]) {
-  assert.match(html, pat);
+
+for (const pat of [
+  /id="obsStudentId"/,
+  /id="linkedStudentLabel"/,
+  /id="observationForm"/,
+  /id="obsCategory"/,
+  /id="obsDate"/,
+  /id="obsNote"/,
+  /id="observationsList"/,
+  /class="cat-badge">Category:/,
+  /class="student-link-badge">Student Record:/,
+  /class="obs-date">Date:/,
+  /data-student-id="/,
+  /localStorage\.setItem/
+]) {
+  assert.match(html, pat, `Missing pattern: ${pat}`);
 }
-console.log("PASS: All 6 structured educator observation categories, date/student links, saving, visible category display, and privacy guardrails verified.");
+console.log("PASS: Student-record link, visible saved category label, date, all 6 categories, saving, and privacy guardrails verified.");
