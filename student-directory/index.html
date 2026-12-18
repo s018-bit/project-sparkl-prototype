@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project SparkL — Unified Student Record Journey [SIM]</title>
+  <style>
+    :root { --navy: #16324f; --teal: #1f6e7a; --bg: #f4f7fa; --card: #ffffff; --border: #cbd5e1; --text: #1e293b; --muted: #475569; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45; padding: 16px 22px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .banner { background: #fff8e7; border-left: 5px solid #d97706; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; color: #78350f; font-size: 0.9rem; }
+    header { background: var(--navy); color: #fff; padding: 16px 20px; border-radius: 10px; margin-bottom: 14px; }
+    header h1 { margin: 0 0 4px; font-size: 1.32rem; }
+    .card { background: var(--card); padding: 16px 18px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; scroll-margin-top: 64px; }
+    .journey-nav { position: sticky; top: 8px; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; }
+    .journey-nav a, .btn-back { text-decoration: none; background: #f8fafc; color: var(--navy); border: 1.5px solid var(--border); padding: 7px 12px; border-radius: 7px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .btn-primary, .btn-tab.active { background: var(--teal); color: #fff; border: 1.5px solid var(--teal); padding: 7px 13px; border-radius: 7px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    .btn-tab { background: #f8fafc; color: var(--navy); border: 1.5px solid var(--border); padding: 7px 13px; border-radius: 7px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: var(--navy); color: #fff; padding: 9px 11px; font-size: 0.85rem; }
+    td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: top; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .obs-grid { display: grid; grid-template-columns: 350px 1fr; gap: 14px; align-items: start; }
+    .box { border: 1.5px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; background: #fff; }
+    .box.att { background: #f0fdf4; border-color: #22c55e; }
+    .box.mis { background: #fef2f2; border-color: #ef4444; }
+    .badge-att { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+    .badge-mis { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
+    .badge-ph { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 7px; border-radius: 5px; font-size: 0.8rem; font-weight: 700; }
+    .badge-blank { display: inline-block; background: #f1f5f9; color: #475569; border: 1.5px dashed #94a3b8; padding: 2px 7px; border-radius: 5px; font-size: 0.8rem; font-weight: 700; }
+    .badge-case { display: inline-block; background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; }
+    .empty-box { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 8px; padding: 16px; text-align: center; color: #78350f; font-size: 0.9rem; }
+    .period-banner { background: #e0f2fe; border: 1.5px solid #0284c7; color: var(--navy); padding: 9px 12px; border-radius: 8px; margin: 10px 0; font-size: 0.9rem; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 7px; margin-bottom: 9px; font-size: 0.9rem; background: #fff; }
+    .obs-card { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 7px; padding: 9px 12px; margin-bottom: 8px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 820px) { .grid-2, .obs-grid { grid-template-columns: 1fr; } .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="banner" role="note">
+      <strong>PRACTICE DATA ([SIM]):</strong> Fictional records only (<code>SIM-101</code>, <code>SIM-102</code>, and missing-data case <code>SIM-103</code>). Zero real child data. Unconfirmed SparkL terms are marked <code>[Placeholder]</code>, and blank sections never appear as real results.
+    </div>
+
+    <header>
+      <h1>Project SparkL — Connected Student Record Journey</h1>
+      <div>Open one simulated student record to review Attendance, Learning Levels, Periodic Assessments, Observations, and Open Assumptions</div>
+    </header>
+
+    <main id="directoryView">
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--navy);">Simulated Student Directory ([SIM])</h2>
+        <table>
+          <thead><tr><th>Student ID</th><th>Label &amp; Case Type</th><th>Centre</th><th>Year</th><th>Admin Grade (≠ Skill)</th><th>Action</th></tr></thead>
+          <tbody id="directoryBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <section id="journeyView" hidden>
+      <nav id="journeyNav" class="journey-nav" aria-label="Student record sections">
+        <button id="backBtn" class="btn-back" type="button">← Back to Student List</button>
+        <a href="#attendanceSection">1. Attendance</a>
+        <a href="#learningSection">2. Levels &amp; Assessments</a>
+        <a href="#observationsSection">3. Observations</a>
+        <a href="#assumptionsSection">4. Staff Confirmation</a>
+      </nav>
+
+      <div id="studentHeaderCard" class="card"></div>
+
+      <!-- 1. ATTENDANCE -->
+      <section id="attendanceSection" class="card">
+        <div class="controls">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <div><label for="attYearSelect">Academic Year</label><select id="attYearSelect" style="min-width:140px;margin:0;"></select></div>
+            <div id="attMonthWrap"><label for="attMonthSelect">Month</label><select id="attMonthSelect" style="min-width:180px;margin:0;"></select></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="btnMonthlyView" class="btn-tab active" type="button">Monthly View</button>
+            <button id="btnYearlyView" class="btn-tab" type="button">Yearly View</button>
+          </div>
+        </div>
+        <div id="selectedPeriodBanner" class="period-banner" aria-live="polite"></div>
+        <div id="attTotals" class="grid-4"></div>
+        <div id="attEntries"></div>
+        <div id="attEmptyState" class="empty-box" role="status" hidden>
+          <strong id="attEmptyTitle">No attendance entries recorded for this period.</strong>
+          <div style="margin:6px 0;">Showing 0 Attended, 0 Missed, 0 Total — this blank month is not treated as a real result.</div>
+          <button id="jumpToRecordedBtn" class="btn-primary" type="button">Switch to a Recorded Month</button>
+        </div>
+      </section>
+
+      <!-- 2. LEARNING LEVELS & PERIODIC ASSESSMENTS -->
+      <section id="learningSection" class="card">
+        <h2 style="margin-top:0;color:var(--navy);">2. Learning Progress: Kannada, English &amp; Mathematics</h2>
+        <div class="grid-2">
+          <div id="startEndPanel" style="background:#f0f9ff;border:1.5px solid #0284c7;border-radius:8px;padding:12px;">
+            <h3 style="margin-top:0;color:#0c4a6e;">A. Starting &amp; Ending Levels</h3>
+            <table>
+              <thead><tr><th>Subject</th><th>Starting Level</th><th>Ending Level</th></tr></thead>
+              <tbody id="startEndBody"></tbody>
+            </table>
+          </div>
+          <div id="periodicPanel" style="background:#f0fdf4;border:1.5px solid #15803d;border-radius:8px;padding:12px;">
+            <h3 style="margin-top:0;color:#14532d;">B. Periodic Assessments (By Period &amp; Date)</h3>
+            <table>
+              <thead><tr><th>Subject</th><th>Period &amp; Date</th><th>Level</th></tr></thead>
+              <tbody id="periodicBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EDUCATOR OBSERVATIONS -->
+      <section id="observationsSection" class="card">
+        <h2 style="margin-top:0;color:var(--navy);">3. Educator Observations (6 Learning Areas)</h2>
+        <div class="obs-grid">
+          <form id="obsForm" style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:12px;">
+            <label>Which student record is this note for?</label>
+            <div id="obsStudentLabel" style="font-weight:700;color:#0c4a6e;margin-bottom:8px;"></div>
+            <label for="obsCategory">Learning Area (Category)</label>
+            <select id="obsCategory" required>
+              <option value="">Choose one area...</option>
+              <option value="General Development">General Development</option>
+              <option value="Behaviour">Behaviour</option>
+              <option value="Memory">Memory</option>
+              <option value="Language Proficiency">Language Proficiency</option>
+              <option value="Comprehension">Comprehension</option>
+              <option value="Conceptual Understanding">Conceptual Understanding</option>
+            </select>
+            <label for="obsDate">Day you noticed this</label>
+            <input id="obsDate" type="date" required value="2026-12-18" />
+            <label for="obsNote">What did you notice? (Plain language, no real PII)</label>
+            <textarea id="obsNote" rows="3" required maxlength="300"></textarea>
+            <button class="btn-primary" type="submit">Save Note to This Student</button>
+            <div id="obsSaveMsg" style="margin-top:8px;color:#166534;font-weight:700;font-size:0.86rem;" role="status" hidden></div>
+          </form>
+          <div>
+            <h3 style="margin-top:0;font-size:1rem;color:var(--navy);">Saved Notes (<span id="obsCount">0</span>)</h3>
+            <div id="obsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ASSUMPTIONS NEEDING CONFIRMATION -->
+      <section id="assumptionsSection" class="card">
+        <h2 style="margin-top:0;color:var(--navy);">4. Assumptions Needing Confirmation from SparkL / Staff</h2>
+        <ul id="assumptionsList" style="margin:6px 0 0;padding-left:20px;"></ul>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    // [PURE_HELPERS_START]
+    const STORAGE_KEY = "sparkl_journey_obs_v1";
+    const SUBJECTS = ["Kannada", "English", "Mathematics"];
+    const CATEGORIES = ["General Development", "Behaviour", "Memory", "Language Proficiency", "Comprehension", "Conceptual Understanding"];
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function computeAttendanceTotals(entries) {
+      const list = Array.isArray(entries) ? entries : [];
+      const attended = list.filter((e) => e.status === "Attended").length;
+      const missed = list.filter((e) => e.status === "Missed").length;
+      const total = attended + missed;
+      return { attended, missed, total, rate: total ? Math.round((attended / total) * 100) + "%" : "No Data" };
+    }
+
+    function formatLevelBadge(val, date, period) {
+      const meta = period ? `<br/><small>${esc(period)}${date ? " • " + esc(date) : " • Date Not Recorded"}</small>` : "";
+      if (!val || String(val).trim() === "") {
+        return `<span class="badge-blank">Not Recorded (Blank — Not a Real Result)</span>${meta}`;
+      }
+      return `<span class="badge-ph">${esc(val)}</span>${meta}`;
+    }
+
+    function buildPeriodicRowsHtml(subjectsObj) {
+      const rows = [];
+      for (const subj of SUBJECTS) {
+        const list = (subjectsObj && subjectsObj[subj] && subjectsObj[subj].periodic_assessments) || [];
+        if (list.length === 0) {
+          rows.push(`<tr><td><strong>${subj}</strong></td><td>No periodic check recorded</td><td><span class="badge-blank">Not Recorded (Blank — Not a Real Result)</span></td></tr>`);
+        } else {
+          for (const pa of list) {
+            rows.push(`<tr><td><strong>${subj}</strong></td><td>${esc(pa.period)}<br/><small>${esc(pa.date || "Date Not Recorded")}</small></td><td>${formatLevelBadge(pa.level, null, "")}</td></tr>`);
+          }
+        }
+      }
+      return rows.join("");
+    }
+
+    function loadObsMap(storage) {
+      try { const raw = storage ? storage.getItem(STORAGE_KEY) : null; return raw ? JSON.parse(raw) : {}; } catch (_) { return {}; }
+    }
+
+    function saveObservation(storage, studentId, input) {
+      const category = String(input.category || "").trim();
+      const date = String(input.date || "").trim();
+      const note = String(input.note || "").trim();
+      if (!studentId || !CATEGORIES.includes(category) || !date || !note) return null;
+      const entry = { observation_id: "OBS-NEW-" + Date.now(), student_id: studentId, date, category, note, is_simulated: true };
+      const map = loadObsMap(storage);
+      map[studentId] = [entry, ...(map[studentId] || [])];
+      if (storage) { try { storage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (_) {} }
+      return entry;
+    }
+
+    function getStudentObservations(storage, students, studentId) {
+      const st = students.find((s) => s.fictional_student_id === studentId);
+      const base = st && Array.isArray(st.educator_observations) ? st.educator_observations : [];
+      const added = loadObsMap(storage)[studentId] || [];
+      return [...added, ...base].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    }
+
+    function buildObservationsHtml(items, student) {
+      if (!items.length) {
+        return `<div class="empty-box">No observations recorded yet. This blank section is not a completed result.</div>`;
+      }
+      return items.map((o) =>
+        `<article class="obs-card" data-student-id="${esc(o.student_id)}"><div><strong>Area: ${esc(o.category)}</strong> &nbsp;|&nbsp; Student: ${esc(student ? student.student_name : o.student_id)} (${esc(o.student_id)}) &nbsp;|&nbsp; Date: ${esc(o.date)}</div><div>${esc(o.note)}</div></article>`
+      ).join("");
+    }
+    // [PURE_HELPERS_END]
+
+    const FALLBACK = { dataset_meta: { assumptions_needing_confirmation: ["Confirm official SparkL level names and assessment calendar with staff."] }, students: [] };
+    let dataset = FALLBACK, activeStudent = null, attMode = "monthly";
+    const store = () => { try { return window.localStorage; } catch (_) { return null; } };
+
+    function renderDirectory() {
+      document.getElementById("directoryBody").innerHTML = dataset.students.map((s) => {
+        const tag = s.is_missing_data_case ? ` <span class="badge-case">Missing-Data Test Case</span>` : "";
+        const yrs = s.academic_years.map((y) => y.year_id).join(", ");
+        return `<tr><td><strong>${esc(s.fictional_student_id)}</strong></td><td>${esc(s.student_name)}${tag}</td><td>${esc(s.centre_label)}</td><td>${esc(yrs)}</td><td>${esc(s.school_grade_admin_only)}</td><td><button class="btn-primary" data-uid="${esc(s.fictional_student_id)}">Open Record Journey →</button></td></tr>`;
+      }).join("");
+    }
+
+    function populateMonths() {
+      const yr = activeStudent.academic_years.find((y) => y.year_id === document.getElementById("attYearSelect").value);
+      document.getElementById("attMonthSelect").innerHTML = (yr ? yr.months : [])
+        .map((m) => `<option value="${esc(m.month_id)}">${esc(m.month_label)} (${m.attendance_dates.length} sessions)</option>`).join("");
+    }
+
+    function renderAttendance() {
+      const yr = activeStudent.academic_years.find((y) => y.year_id === document.getElementById("attYearSelect").value);
+      const months = yr ? yr.months : [];
+      document.getElementById("btnMonthlyView").classList.toggle("active", attMode === "monthly");
+      document.getElementById("btnYearlyView").classList.toggle("active", attMode === "yearly");
+      document.getElementById("attMonthWrap").hidden = attMode === "yearly";
+
+      const entries = attMode === "monthly"
+        ? ((months.find((m) => m.month_id === document.getElementById("attMonthSelect").value) || {}).attendance_dates || [])
+        : months.flatMap((m) => m.attendance_dates);
+      const t = computeAttendanceTotals(entries);
+      const moObj = months.find((m) => m.month_id === document.getElementById("attMonthSelect").value);
+      const periodText = attMode === "monthly" ? `${moObj ? moObj.month_label : "Selected Month"} (${yr.year_id}) — Monthly` : `Academic Year ${yr.year_id} — Yearly`;
+
+      document.getElementById("selectedPeriodBanner").textContent = `Selected Period: ${periodText} | ${t.attended} Attended + ${t.missed} Missed = ${t.total} Total`;
+      document.getElementById("attTotals").innerHTML =
+        `<div class="box att"><strong>${t.attended}</strong><br/>Attended</div>` +
+        `<div class="box mis"><strong>${t.missed}</strong><br/>Missed</div>` +
+        `<div class="box"><strong>${t.total}</strong><br/>Total Sessions</div>` +
+        `<div class="box"><strong>${t.rate}</strong><br/>Rate</div>`;
+
+      const empty = entries.length === 0;
+      document.getElementById("attEmptyState").hidden = !empty;
+      document.getElementById("attEntries").innerHTML = empty ? "" : attMode === "monthly"
+        ? `<div class="grid-4">${entries.map((e) => `<div class="box ${e.status === "Attended" ? "att" : "mis"}"><strong>${esc(e.date)}</strong><br/><span class="${e.status === "Attended" ? "badge-att" : "badge-mis"}">${e.status === "Attended" ? "✓ Attended" : "✕ Missed"}</span></div>`).join("")}</div>`
+        : `<table><thead><tr><th>Month</th><th>Attended</th><th>Missed</th><th>Total</th><th>Rate</th></tr></thead><tbody>${months.map((m) => { const mt = computeAttendanceTotals(m.attendance_dates); return `<tr><td>${esc(m.month_label)}</td><td>${mt.attended}</td><td>${mt.missed}</td><td>${mt.total}</td><td>${mt.rate}</td></tr>`; }).join("")}<tr style="font-weight:700;background:#f0f9ff;"><td>Yearly Total</td><td>${t.attended}</td><td>${t.missed}</td><td>${t.total}</td><td>${t.rate}</td></tr></tbody></table>`;
+      if (empty) document.getElementById("attEmptyTitle").textContent = `No attendance recorded for ${periodText}.`;
+    }
+
+    function renderObservations() {
+      const items = getStudentObservations(store(), dataset.students, activeStudent.fictional_student_id);
+      document.getElementById("obsCount").textContent = String(items.length);
+      document.getElementById("obsList").innerHTML = buildObservationsHtml(items, activeStudent);
+    }
+
+    function openJourney(uid) {
+      activeStudent = dataset.students.find((s) => s.fictional_student_id === uid);
+      if (!activeStudent) return;
+      document.getElementById("directoryView").hidden = true;
+      document.getElementById("journeyView").hidden = false;
+      const missingNote = activeStudent.is_missing_data_case ? `<div style="margin-top:6px;color:#991b1b;font-weight:700;">Missing-Data Case: ${esc(activeStudent.missing_data_reason)}</div>` : "";
+      document.getElementById("studentHeaderCard").innerHTML = `<strong>${esc(activeStudent.student_name)}</strong> (${esc(activeStudent.fictional_student_id)}) | ${esc(activeStudent.centre_label)} | Admin Grade: ${esc(activeStudent.school_grade_admin_only)} (≠ Skill Level)${missingNote}`;
+      document.getElementById("obsStudentLabel").textContent = `${activeStudent.student_name} (${activeStudent.fictional_student_id})`;
+      document.getElementById("obsSaveMsg").hidden = true;
+
+      document.getElementById("attYearSelect").innerHTML = activeStudent.academic_years.map((y) => `<option value="${esc(y.year_id)}">${esc(y.year_id)}</option>`).join("");
+      populateMonths();
+      renderAttendance();
+
+      document.getElementById("startEndBody").innerHTML = SUBJECTS.map((subj) => {
+        const rec = activeStudent.subjects[subj];
+        return `<tr><td><strong>${subj}</strong></td><td>${formatLevelBadge(rec.starting_level.level, rec.starting_level.date, rec.starting_level.period)}</td><td>${formatLevelBadge(rec.ending_level.level, rec.ending_level.date, rec.ending_level.period)}</td></tr>`;
+      }).join("");
+      document.getElementById("periodicBody").innerHTML = buildPeriodicRowsHtml(activeStudent.subjects);
+      renderObservations();
+
+      document.getElementById("assumptionsList").innerHTML = (dataset.dataset_meta.assumptions_needing_confirmation || [])
+        .map((a) => `<li>${esc(a)}</li>`).join("");
+    }
+
+    document.getElementById("directoryBody").addEventListener("click", (e) => { if (e.target.dataset.uid) openJourney(e.target.dataset.uid); });
+    document.getElementById("backBtn").onclick = () => { document.getElementById("journeyView").hidden = true; document.getElementById("directoryView").hidden = false; };
+    document.getElementById("btnMonthlyView").onclick = () => { attMode = "monthly"; renderAttendance(); };
+    document.getElementById("btnYearlyView").onclick = () => { attMode = "yearly"; renderAttendance(); };
+    document.getElementById("attYearSelect").onchange = () => { populateMonths(); renderAttendance(); };
+    document.getElementById("attMonthSelect").onchange = renderAttendance;
+    document.getElementById("jumpToRecordedBtn").onclick = () => {
+      const yr = activeStudent.academic_years.find((y) => y.year_id === document.getElementById("attYearSelect").value);
+      const first = yr && yr.months.find((m) => m.attendance_dates.length > 0);
+      if (first) { document.getElementById("attMonthSelect").value = first.month_id; renderAttendance(); }
+    };
+    document.getElementById("obsForm").onsubmit = (e) => {
+      e.preventDefault();
+      const saved = saveObservation(store(), activeStudent.fictional_student_id, {
+        category: document.getElementById("obsCategory").value,
+        date: document.getElementById("obsDate").value,
+        note: document.getElementById("obsNote").value
+      });
+      if (!saved) return;
+      document.getElementById("obsForm").reset();
+      document.getElementById("obsDate").value = saved.date;
+      renderObservations();
+      const msg = document.getElementById("obsSaveMsg");
+      msg.textContent = `Saved under "${saved.category}" for ${saved.student_id} on ${saved.date}.`;
+      msg.hidden = false;
+    };
+
+    (async () => {
+      try { const r = await fetch("../data/sample_records.json"); if (r.ok) dataset = await r.json(); } catch (_) {}
+      renderDirectory();
+    })();
+  </script>
+</body>
+</html>

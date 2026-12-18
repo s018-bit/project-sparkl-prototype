@@ -1,0 +1,160 @@
+{
+  "dataset_meta": {
+    "project": "Project SparkL (PROJ/TS4908)",
+    "task": "Task 3: Add attendance and learning records (PROJ/TS4913)",
+    "subtask": "Subtask 5: Test the record journey",
+    "is_simulated": true,
+    "contains_real_child_data": false,
+    "sparkl_official_terms_available": false,
+    "observation_categories": ["General Development", "Behaviour", "Memory", "Language Proficiency", "Comprehension", "Conceptual Understanding"],
+    "assumptions_needing_confirmation": [
+      "Official SparkL skill tier names and progression rules (currently marked [Placeholder - Unconfirmed SparkL Term]).",
+      "Official baseline, periodic, and ending assessment period schedules and naming conventions.",
+      "Official monthly session frequency and attendance threshold rules per centre.",
+      "Detailed rubric prompts under each of the 6 educator observation categories."
+    ]
+  },
+  "students": [
+    {
+      "fictional_student_id": "SIM-101",
+      "student_name": "Student_A [SIM]",
+      "centre_label": "Centre 01 [SIM]",
+      "school_grade_admin_only": "Class 5",
+      "is_missing_data_case": false,
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "academic_years": [
+        {
+          "year_id": "2026-27",
+          "months": [
+            { "month_id": "2026-06", "month_label": "June 2026", "attendance_dates": [
+              { "date": "2026-06-04", "status": "Attended" }, { "date": "2026-06-06", "status": "Attended" },
+              { "date": "2026-06-11", "status": "Attended" }, { "date": "2026-06-13", "status": "Missed" },
+              { "date": "2026-06-18", "status": "Attended" }, { "date": "2026-06-20", "status": "Attended" }
+            ]},
+            { "month_id": "2026-07", "month_label": "July 2026", "attendance_dates": [
+              { "date": "2026-07-02", "status": "Attended" }, { "date": "2026-07-04", "status": "Attended" },
+              { "date": "2026-07-09", "status": "Attended" }, { "date": "2026-07-11", "status": "Attended" },
+              { "date": "2026-07-16", "status": "Missed" }, { "date": "2026-07-18", "status": "Attended" },
+              { "date": "2026-07-23", "status": "Attended" }, { "date": "2026-07-25", "status": "Attended" }
+            ]}
+          ]
+        }
+      ],
+      "subjects": {
+        "Kannada": {
+          "starting_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": null, "period": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [
+            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]" },
+            { "period": "Periodic Check 2 (2026-27)", "date": "2026-11-14", "level": "SIM_L3 [Placeholder - Unconfirmed SparkL Term]" }
+          ]
+        },
+        "English": {
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": null, "period": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [
+            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]" }
+          ]
+        },
+        "Mathematics": {
+          "starting_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2026-27)", "date": "2026-06-15" },
+          "ending_level": { "level": null, "period": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [
+            { "period": "Periodic Check 1 (2026-27)", "date": "2026-09-12", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]" }
+          ]
+        }
+      },
+      "educator_observations": [
+        { "observation_id": "OBS-101-1", "student_id": "SIM-101", "date": "2026-07-11", "category": "General Development", "note": "Settles into class routines and finishes short tasks independently." },
+        { "observation_id": "OBS-101-2", "student_id": "SIM-101", "date": "2026-07-25", "category": "Behaviour", "note": "Takes turns calmly and supports paired reading." },
+        { "observation_id": "OBS-101-3", "student_id": "SIM-101", "date": "2026-09-12", "category": "Language Proficiency", "note": "Reads simple three-word Kannada sentences aloud clearly." },
+        { "observation_id": "OBS-101-4", "student_id": "SIM-101", "date": "2026-10-10", "category": "Comprehension", "note": "Retells the main idea of a short story in plain words." },
+        { "observation_id": "OBS-101-5", "student_id": "SIM-101", "date": "2026-11-14", "category": "Conceptual Understanding", "note": "Uses counting sticks to explain borrowing in subtraction." }
+      ]
+    },
+    {
+      "fictional_student_id": "SIM-102",
+      "student_name": "Student_B [SIM]",
+      "centre_label": "Centre 02 [SIM]",
+      "school_grade_admin_only": "Class 4",
+      "is_missing_data_case": false,
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "academic_years": [
+        {
+          "year_id": "2025-26",
+          "months": [
+            { "month_id": "2025-08", "month_label": "August 2025", "attendance_dates": [
+              { "date": "2025-08-02", "status": "Attended" }, { "date": "2025-08-09", "status": "Attended" },
+              { "date": "2025-08-16", "status": "Missed" }, { "date": "2025-08-23", "status": "Attended" }
+            ]},
+            { "month_id": "2025-11", "month_label": "November 2025", "attendance_dates": [
+              { "date": "2025-11-08", "status": "Attended" }, { "date": "2025-11-15", "status": "Missed" },
+              { "date": "2025-11-22", "status": "Missed" }, { "date": "2025-11-29", "status": "Attended" }
+            ]}
+          ]
+        }
+      ],
+      "subjects": {
+        "Kannada": {
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]" }]
+        },
+        "English": {
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]" }]
+        },
+        "Mathematics": {
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2025-26)", "date": "2025-06-19" },
+          "ending_level": { "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]", "period": "Ending Assessment (2025-26)", "date": "2026-03-21" },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2025-26)", "date": "2025-11-12", "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]" }]
+        }
+      },
+      "educator_observations": [
+        { "observation_id": "OBS-102-1", "student_id": "SIM-102", "date": "2025-11-20", "category": "Memory", "note": "Recalls two-step spoken instructions when repeated once." }
+      ]
+    },
+    {
+      "fictional_student_id": "SIM-103",
+      "student_name": "Student_C [SIM]",
+      "centre_label": "Centre 03 [SIM]",
+      "school_grade_admin_only": "Class 5",
+      "is_missing_data_case": true,
+      "missing_data_reason": "Simulated missing-data test case: empty August 2026 attendance, missing Math starting level, blank English periodic checks, pending endings, and zero observations.",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "academic_years": [
+        {
+          "year_id": "2026-27",
+          "months": [
+            { "month_id": "2026-07", "month_label": "July 2026", "attendance_dates": [
+              { "date": "2026-07-04", "status": "Attended" }, { "date": "2026-07-11", "status": "Missed" }
+            ]},
+            { "month_id": "2026-08", "month_label": "August 2026", "attendance_dates": [] }
+          ]
+        }
+      ],
+      "subjects": {
+        "Kannada": {
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2026-27)", "date": "2026-07-04" },
+          "ending_level": { "level": null, "period": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": [{ "period": "Periodic Check 1 (2026-27)", "date": "2026-10-15", "level": "SIM_L2 [Placeholder - Unconfirmed SparkL Term]" }]
+        },
+        "English": {
+          "starting_level": { "level": "SIM_L1 [Placeholder - Unconfirmed SparkL Term]", "period": "Starting Baseline (2026-27)", "date": "2026-07-04" },
+          "ending_level": { "level": null, "period": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": []
+        },
+        "Mathematics": {
+          "starting_level": { "level": null, "period": "Starting Baseline (2026-27)", "date": null },
+          "ending_level": { "level": null, "period": "Ending Assessment (2026-27)", "date": null },
+          "periodic_assessments": []
+        }
+      },
+      "educator_observations": []
+    }
+  ]
+}
