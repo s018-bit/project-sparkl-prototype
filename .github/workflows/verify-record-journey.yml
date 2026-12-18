@@ -1,0 +1,14 @@
+name: Verify Connected Student Record Journey
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test-record-journey:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run End-to-End Record Journey Tests
+        run: node tests/record-journey.test.mjs
