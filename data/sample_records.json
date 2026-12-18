@@ -1,0 +1,44 @@
+{
+  "dataset_meta": {
+    "project": "Project SparkL (PROJ/TS4908)",
+    "subtask": "Task 3, Subtask 4: Add structured educator observations",
+    "is_simulated": true,
+    "contains_real_child_data": false,
+    "privacy_notice": "Fictional [SIM] student records only. Do not enter real child names, addresses, phone numbers, photos, or sensitive personal details.",
+    "observation_categories": [
+      "General Development",
+      "Behaviour",
+      "Memory",
+      "Language Proficiency",
+      "Comprehension",
+      "Conceptual Understanding"
+    ]
+  },
+  "students": [
+    {
+      "fictional_student_id": "SIM-101",
+      "student_name": "Student_A [SIM]",
+      "centre_label": "Centre 01 [SIM]",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "educator_observations": [
+        { "observation_id": "OBS-101-1", "student_id": "SIM-101", "date": "2026-07-11", "category": "General Development", "note": "Settles into group routines quickly and finishes short tasks independently.", "is_simulated": true },
+        { "observation_id": "OBS-101-2", "student_id": "SIM-101", "date": "2026-07-25", "category": "Behaviour", "note": "Takes turns calmly and helps partners during paired reading.", "is_simulated": true },
+        { "observation_id": "OBS-101-3", "student_id": "SIM-101", "date": "2026-08-08", "category": "Memory", "note": "Remembers weekly Kannada letter blends with minimal prompts.", "is_simulated": true },
+        { "observation_id": "OBS-101-4", "student_id": "SIM-101", "date": "2026-09-12", "category": "Language Proficiency", "note": "Reads simple three-word sentences aloud clearly.", "is_simulated": true },
+        { "observation_id": "OBS-101-5", "student_id": "SIM-101", "date": "2026-10-10", "category": "Comprehension", "note": "Retells the main idea of a short story in plain words.", "is_simulated": true },
+        { "observation_id": "OBS-101-6", "student_id": "SIM-101", "date": "2026-11-14", "category": "Conceptual Understanding", "note": "Uses counting sticks to explain why subtraction borrows from tens.", "is_simulated": true }
+      ]
+    },
+    {
+      "fictional_student_id": "SIM-102",
+      "student_name": "Student_B [SIM]",
+      "centre_label": "Centre 02 [SIM]",
+      "is_simulated": true,
+      "contains_real_child_data": false,
+      "educator_observations": [
+        { "observation_id": "OBS-102-1", "student_id": "SIM-102", "date": "2026-09-19", "category": "Memory", "note": "Follows two-step spoken instructions accurately when repeated once.", "is_simulated": true }
+      ]
+    }
+  ]
+}
