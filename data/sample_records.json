@@ -1,0 +1,75 @@
+{
+  "dataset_meta": {
+    "project": "Project SparkL (Brief B06)",
+    "task": "Task 4: Add educator and donor views",
+    "subtask": "Subtask 2: Build the educator profile view",
+    "is_simulated": true,
+    "contains_real_child_data": false,
+    "contains_real_educator_data": false,
+    "sparkl_official_rubrics_specified": false,
+    "brief_19_facilitator_training_excluded": true
+  },
+  "students": [
+    { "fictional_student_id": "SIM-101", "student_name": "Student_A [SIM]", "centre_label": "Centre 01 [SIM]", "school_grade_admin_only": "Class 5", "is_simulated": true, "contains_real_child_data": false },
+    { "fictional_student_id": "SIM-102", "student_name": "Student_B [SIM]", "centre_label": "Centre 02 [SIM]", "school_grade_admin_only": "Class 4", "is_simulated": true, "contains_real_child_data": false },
+    { "fictional_student_id": "SIM-103", "student_name": "Student_C [SIM]", "centre_label": "Centre 03 [SIM]", "school_grade_admin_only": "Class 5", "is_simulated": true, "contains_real_child_data": false }
+  ],
+  "educators": [
+    {
+      "fictional_educator_id": "EDU-SIM-01",
+      "educator_name": "Educator_A [SIM]",
+      "centre_label": "Centre 01 [SIM]",
+      "is_simulated": true,
+      "contains_real_educator_data": false,
+      "monitoring_fields": {
+        "attendance": "18 of 20 evening sessions recorded (June–July 2026) [SIM]",
+        "language_proficiency": "Kannada (working fluency), English (conversational) [SIM — scale pending SparkL confirmation]",
+        "teaching_creativity": "Uses story cards and counting sticks during evening group sessions [SIM — rubric not yet specified]",
+        "quality_of_documentation": "Weekly attendance registers and dated student observation notes logged [SIM — rubric not yet specified]",
+        "achievement_of_learning_targets": "Baseline and Periodic Check 1 recorded for assigned cohort [SIM — criteria pending SparkL confirmation]"
+      }
+    },
+    {
+      "fictional_educator_id": "EDU-SIM-02",
+      "educator_name": "Educator_B [SIM]",
+      "centre_label": "Centre 02 [SIM]",
+      "is_simulated": true,
+      "contains_real_educator_data": false,
+      "monitoring_fields": {
+        "attendance": "19 of 20 evening sessions recorded (June–July 2026) [SIM]",
+        "language_proficiency": "Kannada (working fluency), English (reading and spoken support) [SIM — scale pending SparkL confirmation]",
+        "teaching_creativity": "Organises paired read-aloud practice and flashcard recaps [SIM — rubric not yet specified]",
+        "quality_of_documentation": "Attendance registers complete; incoming student transfer notes logged [SIM — rubric not yet specified]",
+        "achievement_of_learning_targets": "Baseline checks logged across all three subjects; ending cycle pending [SIM — criteria pending SparkL confirmation]"
+      }
+    },
+    {
+      "fictional_educator_id": "EDU-SIM-03",
+      "educator_name": "Educator_C [SIM]",
+      "centre_label": "Centre 03 [SIM]",
+      "is_simulated": true,
+      "contains_real_educator_data": false,
+      "monitoring_fields": {
+        "attendance": "17 of 20 evening sessions recorded (June–July 2026) [SIM]",
+        "language_proficiency": "Kannada (working fluency), Hindi (conversational), English (basic) [SIM — scale pending SparkL confirmation]",
+        "teaching_creativity": "Uses rhythmic chanting and chalkboard matching exercises [SIM — rubric not yet specified]",
+        "quality_of_documentation": "June–July logs recorded; August sample entries intentionally blank [SIM — rubric not yet specified]",
+        "achievement_of_learning_targets": "Baseline assessments partially logged; follow-up check scheduled [SIM — criteria pending SparkL confirmation]"
+      }
+    },
+    {
+      "fictional_educator_id": "EDU-SIM-04",
+      "educator_name": "Educator_D [SIM]",
+      "centre_label": "Centre 04 [SIM]",
+      "is_simulated": true,
+      "contains_real_educator_data": false,
+      "monitoring_fields": {
+        "attendance": "16 of 20 evening sessions recorded (June–July 2026) [SIM]",
+        "language_proficiency": "Kannada (working fluency), English (working fluency) [SIM — scale pending SparkL confirmation]",
+        "teaching_creativity": "Introduces visual word walls and paper-folding arithmetic examples [SIM — rubric not yet specified]",
+        "quality_of_documentation": "Plain-language student observation templates filled across 6 areas [SIM — rubric not yet specified]",
+        "achievement_of_learning_targets": "Not yet recorded [SIM — Blank placeholder, not inferred]"
+      }
+    }
+  ]
+}
