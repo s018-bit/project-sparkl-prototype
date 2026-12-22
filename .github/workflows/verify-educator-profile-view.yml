@@ -1,0 +1,14 @@
+name: Verify Educator Profile View
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  test-educator-profile-view:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Educator Profile View Tests
+        run: node tests/educator-profile-view.test.mjs
