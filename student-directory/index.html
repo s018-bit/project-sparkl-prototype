@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project SparkL — Educator List &amp; Profile View [SIM]</title>
+  <style>
+    :root { --navy: #16324f; --teal: #1f6e7a; --bg: #f4f7fa; --card: #ffffff; --border: #cbd5e1; --text: #1e293b; --muted: #475569; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.45; padding: 16px 22px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .sim-banner { background: #fff8e7; border-left: 5px solid #d97706; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; color: #78350f; font-size: 0.9rem; }
+    header { background: var(--navy); color: #fff; padding: 16px 20px; border-radius: 10px; margin-bottom: 12px; }
+    header h1 { margin: 0 0 4px; font-size: 1.3rem; }
+    .top-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .nav-btn { background: #fff; color: var(--navy); border: 1.5px solid var(--border); padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .nav-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .card { background: var(--card); padding: 16px 18px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { background: var(--navy); color: #fff; padding: 9px 11px; font-size: 0.85rem; }
+    td { padding: 9px 11px; border-bottom: 1px solid #e2e8f0; font-size: 0.9rem; vertical-align: top; }
+    .btn-primary { background: var(--teal); color: #fff; border: none; padding: 7px 13px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+    .btn-back { background: #f8fafc; color: var(--navy); border: 1.5px solid var(--border); padding: 7px 13px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+    .sim-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 2px 8px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; }
+    .field-card { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--teal); border-radius: 8px; padding: 11px 14px; margin-bottom: 10px; }
+    .field-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .field-name { font-weight: 800; color: var(--navy); font-size: 0.96rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="simNoticeBanner" class="sim-banner" role="note">
+      <strong>SIMULATED DATA ONLY ([SIM]):</strong> Fictional educator and student records only (zero real personal data). All monitoring values are clearly marked as simulated; no unspecified SparkL rankings, scores, or performance judgements are shown.
+    </div>
+
+    <header>
+      <h1>Project SparkL — Educator Profile View</h1>
+      <div style="font-size:0.88rem;opacity:0.92;">Existing prototype navigation and visual style extended with Educator List and 5-Field Profile Detail View</div>
+    </header>
+
+    <nav id="prototypeNav" class="top-nav" aria-label="Prototype Navigation">
+      <button id="navStudents" class="nav-btn" type="button">Student Directory</button>
+      <button id="navEducators" class="nav-btn active" type="button">Educator Profiles</button>
+    </nav>
+
+    <!-- EXISTING STUDENT DIRECTORY (PRESERVED INTACT) -->
+    <section id="studentDirectoryView" class="card" hidden>
+      <h2 style="margin-top:0;color:var(--navy);">Simulated Student Directory ([SIM] — Preserved from Task 3)</h2>
+      <table>
+        <thead><tr><th>Fictional ID</th><th>Student Label</th><th>Centre</th><th>Admin School Grade (≠ Skill)</th></tr></thead>
+        <tbody id="studentDirectoryBody"></tbody>
+      </table>
+    </section>
+
+    <!-- EDUCATOR LIST VIEW -->
+    <main id="educatorListView" class="card">
+      <h2 style="margin-top:0;color:var(--navy);">Educator Profiles — Simulated List ([SIM])</h2>
+      <p style="margin-top:0;color:var(--muted);font-size:0.9rem;">Select an educator profile to inspect the five stated monitoring fields. Values are simulated placeholders without rankings, scores, or performance judgements.</p>
+      <table>
+        <thead><tr><th>Fictional ID</th><th>Educator Label</th><th>Centre</th><th>Data Status</th><th>Action</th></tr></thead>
+        <tbody id="educatorListBody"></tbody>
+      </table>
+    </main>
+
+    <!-- EDUCATOR PROFILE DETAIL VIEW (5 STATED MONITORING FIELDS) -->
+    <section id="educatorDetailView" class="card" hidden aria-labelledby="educatorProfileTitle">
+      <p style="margin-top:0;"><button id="backToListBtn" class="btn-back" type="button">← Back to Educator List</button></p>
+      <div id="educatorProfileHeader" style="margin-bottom:14px;"></div>
+      <div id="educatorFieldsContainer"></div>
+    </section>
+  </div>
+
+  <script>
+    // [PURE_HELPERS_START]
+    const BRIEF_MONITORING_FIELDS = [
+      { key: "attendance", label: "Attendance" },
+      { key: "language_proficiency", label: "Language proficiency" },
+      { key: "teaching_creativity", label: "Teaching creativity" },
+      { key: "quality_of_documentation", label: "Quality of documentation" },
+      { key: "achievement_of_learning_targets", label: "Achievement of learning targets" }
+    ];
+
+    function esc(val) {
+      return String(val == null ? "" : val).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function buildEducatorListHtml(educators) {
+      return (educators || []).map((edu) => `<tr>
+        <td><code>${esc(edu.fictional_educator_id)}</code></td>
+        <td><strong>${esc(edu.educator_name)}</strong></td>
+        <td>${esc(edu.centre_label)}</td>
+        <td><span class="sim-badge">Simulated [SIM]</span></td>
+        <td><button class="btn-primary" type="button" data-edu-id="${esc(edu.fictional_educator_id)}">Open Profile →</button></td>
+      </tr>`).join("");
+    }
+
+    function buildEducatorDetailHtml(edu) {
+      const fields = (edu && edu.monitoring_fields) || {};
+      return BRIEF_MONITORING_FIELDS.map((f) => {
+        const val = fields[f.key] || "Not yet recorded [SIM — Blank placeholder, not inferred]";
+        return `<article class="field-card" data-field-key="${f.key}">
+          <div class="field-head">
+            <span class="field-name">${esc(f.label)}</span>
+            <span class="sim-badge">Simulated Value [SIM]</span>
+          </div>
+          <div class="field-value">${esc(val)}</div>
+        </article>`;
+      }).join("");
+    }
+    // [PURE_HELPERS_END]
+
+    const FALLBACK = {
+      students: [{ fictional_student_id: "SIM-101", student_name: "Student_A [SIM]", centre_label: "Centre 01 [SIM]", school_grade_admin_only: "Class 5" }],
+      educators: [{
+        fictional_educator_id: "EDU-SIM-01", educator_name: "Educator_A [SIM]", centre_label: "Centre 01 [SIM]",
+        monitoring_fields: {
+          attendance: "18 of 20 evening sessions recorded (June–July 2026) [SIM]",
+          language_proficiency: "Kannada (working fluency), English (conversational) [SIM]",
+          teaching_creativity: "Uses story cards and counting sticks during evening group sessions [SIM]",
+          quality_of_documentation: "Weekly attendance registers and dated student notes logged [SIM]",
+          achievement_of_learning_targets: "Baseline and Periodic Check 1 recorded for assigned cohort [SIM]"
+        }
+      }]
+    };
+
+    let dataset = FALLBACK;
+
+    function showView(viewId) {
+      ["studentDirectoryView", "educatorListView", "educatorDetailView"].forEach((id) => {
+        document.getElementById(id).hidden = id !== viewId;
+      });
+      document.getElementById("navStudents").classList.toggle("active", viewId === "studentDirectoryView");
+      document.getElementById("navEducators").classList.toggle("active", viewId !== "studentDirectoryView");
+    }
+
+    function openEducatorProfile(eduId) {
+      const edu = dataset.educators.find((e) => e.fictional_educator_id === eduId);
+      if (!edu) return;
+      document.getElementById("educatorProfileHeader").innerHTML =
+        `<h2 id="educatorProfileTitle" style="margin:0 0 4px;color:var(--navy);">${esc(edu.educator_name)} <code>${esc(edu.fictional_educator_id)}</code></h2>` +
+        `<div style="color:var(--muted);">${esc(edu.centre_label)} &nbsp;•&nbsp; <span class="sim-badge">Simulated Record — No Real Personal Data</span></div>`;
+      document.getElementById("educatorFieldsContainer").innerHTML = buildEducatorDetailHtml(edu);
+      showView("educatorDetailView");
+    }
+
+    document.getElementById("navStudents").onclick = () => {
+      document.getElementById("studentDirectoryBody").innerHTML = dataset.students.map((s) =>
+        `<tr><td><code>${esc(s.fictional_student_id)}</code></td><td>${esc(s.student_name)}</td><td>${esc(s.centre_label)}</td><td>${esc(s.school_grade_admin_only)}</td></tr>`
+      ).join("");
+      showView("studentDirectoryView");
+    };
+    document.getElementById("navEducators").onclick = () => showView("educatorListView");
+    document.getElementById("backToListBtn").onclick = () => showView("educatorListView");
+    document.getElementById("educatorListBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-edu-id]");
+      if (btn) openEducatorProfile(btn.dataset.eduId);
+    });
+
+    (async () => {
+      try { const r = await fetch("../data/sample_records.json"); if (r.ok) { const d = await r.json(); if (d.educators?.length) dataset = d; } } catch (_) {}
+      document.getElementById("educatorListBody").innerHTML = buildEducatorListHtml(dataset.educators);
+    })();
+  </script>
+</body>
+</html>
